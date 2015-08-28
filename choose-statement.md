@@ -16,8 +16,11 @@ It's primary purpose is to improve code readability and simplicity, rather than 
 ```lua
 local myOptions = { .... }
 choose.optimise( myOptions );
+
 -- sometime later...
-choose( "foo", "dog pilot" ):from( myOptions );
+function whatever()
+    choose( "foo", "dog pilot" ):from( myOptions );
+end
 ```
 
 ...although there are some optimisations available :)
