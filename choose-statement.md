@@ -48,9 +48,9 @@ If you don't you'll need to prefix those items with `blua.`, for example `blua.c
 
 ```lua
 choose( choice ) {
-    [ option1 ] = function() ... end ,
-    [ option2 ] = function() ... end ,
-    etc...
+    [ option1 ] = function() return "foo" end ,
+    [ option2 ] = "bar" ,
+    -- etc...
 }
 ```
 
@@ -65,7 +65,7 @@ Functions will be passed a single parameter – the value of `choice` that cause
 ```lua
 choose( choice ) {
     [ option1 ] = function( choice ) ... end ,
-    ...
+    -- etc...
 ```
 
 *Note: As we'll see in later sections, there are actually some additional parameters depending on how you use the statement*.
@@ -75,7 +75,7 @@ Functions can provide return values, which can be collected by the calling scrip
 ```lua
 local a, b = choose( choice ) {
     [ option1 ] = function( choice ) return 1, 2 end ,
-    ...
+    -- etc...
 ```
 
 In the example above, `a` = `1` and `b` = `2` (assuming `choice==option1`). If no options match `choice` then a single `nil` will be returned.
@@ -87,7 +87,7 @@ If the value associated with an option is *not* a function, the option value wil
 ```lua
 local result = choose( choice ) {
     [ option1 ] = "this will be result if choice == option1" ,
-    ...
+    -- etc...
 ```
 
 You can assign tables, numbers, strings, boolean or anything else to an option.
@@ -103,7 +103,7 @@ choose( "human" ) {
     [ "human" ] = next ,
     [ "ebola" ] = next ,
     [ "virus" ] = function( ... ) return ... end ,
-    ...
+    -- etc...
 }
 ```
 
@@ -112,7 +112,7 @@ The option `"human"` will be matched, causing the next option (`"ebola"`) to be 
 If the matched option is a function, it will receive a second parameter (actually, the second parameter is always there; we just didn't mention it until now for sake of brevity):
 
 ```lua
-function( choice, option ) ... end
+function( choice, option ) --[[ do stuff ]] end
 ```
 
 The first parameter, `choice`, is the choice specified in the `choose()` statement. In the example above, it will have a value of `"human"`.
@@ -162,7 +162,11 @@ If the value associated with `Nil` is a function, the second parameter will be `
 
 See also: [Nil keyword](Nil.md)
 
-# Reusable options
+# Advanced Use
+
+There are some additional ways to use the `choose` statement...
+
+## Cached options
 
 In all examples above, we've defined a table and functions as part of the `choose()` statement. While this approach is convenient, it is not efficient; every time the statement is used additional RAM allocation and closures will be generated, impairing performance of your script.
 
@@ -175,8 +179,7 @@ local myOptions = {
     [    Nil    ] = "These are not the droids you are looking for"
 }
 
-... later in your script ...
-
+-- some time later...
 function whatever(choice)
   return choose(choice):from(myOptions);
 end
@@ -211,9 +214,15 @@ For example, if you wanted `choose()` to return functions rather than calling th
 ```lua
 local mySettings = { functions = false, metacall = false }
 
-local fn = choose(choice):from(myFunctions, mySettings);
+local myFunctions = {
+    foo = function() print("foo") end ,
+    bar = function() print("bar") end ,
+    -- etc...
+}
 
-fn() -- call the returned function
+local fn = choose("foo"):from(myFunctions, mySettings);
+
+fn() -- "foo"
 ```
 
 In this case, any function options will return the functions rather than their return values. This can be really handy when you want to choose a function from a list.
@@ -226,13 +235,12 @@ To overcome this you can use pass one or more additional parameters to functions
 
 ```lua
 local myOptions = {
-    ...
+    -- snip --
     [ "virus" ] = function(o,c,name) return name end ,
-    ...
+    -- snip --
 }
 
-... later in your script ...
-
+-- some time later...
 function whatever()
     local result = choose("virus"):from(myOptions, nil, "human");
 end
@@ -253,7 +261,7 @@ local myOptions = {
     [ "human" ] = next ,
     [ "ebola" ] = next ,
     [ "virus" ] = function(c,o) return o end ,
-    ...
+    -- etc...
 }
 
 choose.optimise(myOptions);
@@ -268,7 +276,7 @@ For example, in the example above, the result would look like this:
     [ "human" ] = function(c,o) return o end ,
     [ "ebola" ] = function(c,o) return o end ,
     [ "virus" ] = function(c,o) return o end ,
-    ...
+    -- etc...
 }
 ```
 
@@ -298,7 +306,7 @@ The `mySettings` value should be a table in the same format as that described in
 
 If no settings are provided, everything – including function options – will be optimised.
 
-# Multiple choices
+## Multiple choices
 
 You can perform multiple choices simply by passing additional parameters to the `choose()` statement, for example:
 
@@ -322,3 +330,27 @@ end
 ```
 
 The common use of multi-choice is to trigger multiple functions based on the multiple choices, rather than to inspect return values.
+
+## Cached choices
+
+Normally the options are static and the choices vary. However, if you have the opposite scenario it's possible to pass cached choices to the `choose` statement as follows:
+
+```lua
+local myChoices = {
+    [1] = "first" ,
+    [2] = "second" ,
+    -- etc...
+}
+
+-- some time later...
+function doStuff( someOptions, ... )
+    choose.from( myChoices, someOptions, mySettings, ... );
+end
+
+-- example call:
+doStuff{
+   first = "do this first" ,
+   second = "do this second" ,
+   -- etc...
+}
+```
