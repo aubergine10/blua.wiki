@@ -1,5 +1,3 @@
-# choose statement
-
 This is a pseudo-statement similar to the `switch..case` statements found in many other languages.
 
 ```lua
@@ -24,6 +22,10 @@ choose( "foo", "dog pilot" ):from( myOptions );
 
 ...although there are some optimisations available :)
 
+# Installation
+
+( under construction )
+
 ## Environment
 
 To use `choose()` you'll need Lua 5.1 or above, and the environment that blua is loaded into must expose the following native Lua features: `assert`, `ipairs`, `next`, `setmetatable` and `type`.
@@ -38,7 +40,7 @@ blua.toglobal(_G, "choose", "Default", "Nil");
 
 If you don't you'll need to prefix those items with `blua.`, for example `blua.choose()`. See [Globals](Globals.md) for more details.
 
-## Basic use
+# Basic use
 
 ```lua
 choose( choice ) {
@@ -156,7 +158,7 @@ If the value associated with `Nil` is a function, the second parameter will be `
 
 See also: [Nil keyword](Nil.md)
 
-## Reusable options
+# Reusable options
 
 In all examples above, we've defined a table and functions as part of the `choose()` statement. While this approach is convenient, it is not efficient; every time the statement is used additional RAM allocation and closures will be generated, impairing performance of your script.
 
@@ -292,7 +294,7 @@ The `mySettings` value should be a table in the same format as that described in
 
 If no settings are provided, everything – including function options – will be optimised.
 
-## Multiple choices
+# Multiple choices
 
 You can perform multiple choices simply by passing additional parameters to the `choose()` statement, for example:
 
