@@ -4,7 +4,7 @@ This is a pseudo-statement similar to the `switch..case` statements found in man
 choose "foo" {
     [   "foo" ] = next ,
     [   "bar" ] = print , -- foo  bar
-    [ "xyzzy" ] = function(c,o) print(o..": Nothing happens.") ,
+    [ "xyzzy" ] = function(c,o) print(o..": Nothing happens.") end ,
     [    true ] = false ,
     [ Default ] = "I have no idea what I am doing!" ,
     [     Nil ] = error
