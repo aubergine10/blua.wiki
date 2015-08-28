@@ -125,7 +125,7 @@ You can provide a default option that will be used if none of the other options 
 
 ```lua
 choose( "spiderman" ) {
-    [ "aquaman" ] = "How come Aquaman can control whales? Whales are mammals." ,
+    [ "aquaman" ] = "How can Aquaman control whales? Whales are mammals." ,
     [  Default  ] = "Some other superhero"
 }
 ```
