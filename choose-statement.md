@@ -3,7 +3,7 @@ This is a pseudo-statement similar to the `switch..case` statements found in man
 ```lua
 choose "foo" {
     [   "foo" ] = next ,
-    [   "bar" ] = print ,
+    [   "bar" ] = print , -- foo  bar
     [ "xyzzy" ] = function(c,o) print(o..": Nothing happens.") ,
     [    true ] = false ,
     [ Default ] = "I have no idea what I am doing!" ,
