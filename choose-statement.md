@@ -20,6 +20,7 @@ choose.optimise( myOptions );
 -- sometime later...
 function whatever()
     choose( "foo", "dog pilot" ):from( myOptions );
+    -- foo  foo  I have no idea what I am doing!
 end
 ```
 
