@@ -14,7 +14,7 @@ choose "foo" {
 It's primary purpose is to improve code readability and simplicity, rather than performance, and as such should be used sparingly...
 
 ```lua
-local myOptions = { .... }
+local myOptions = { --[[contents of the table above]] }
 choose.optimise( myOptions );
 
 -- sometime later...
