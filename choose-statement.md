@@ -54,7 +54,7 @@ choose( choice ) {
 }
 ```
 
-If the `choice` value matches an `option` value, the corresponding function will be called.
+If the `choice` matches an `option`, the corresponding value will be selected.
 
 As you can see, the structure that contains the options and their values is just a normal table – so all normal table conventions apply within that structure.
 
