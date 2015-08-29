@@ -50,7 +50,7 @@ If you don't you'll need to prefix those items with `blua.`, for example `blua.c
 choose( choice ) {
     option1  ,  function() return "foo" end ;
     option2  ,  "bar" ;
-    -- ✂︎ --
+    --✂︎✁--
 }
 ```
 
