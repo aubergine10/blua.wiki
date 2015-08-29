@@ -20,7 +20,7 @@ result = choose(choice, ...) {
 
 result = choose(choice, ...) {
     option , next  ; --> fall-through
-    option , value ;
+    option , value ; --> will terminate here
     Default, value ;
       Nil  , value ;
     [next] = next  ; --> token (required)
