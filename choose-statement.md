@@ -96,7 +96,7 @@ local a, b = choose( "foo" ) {
 
 ### Primitive options
 
-If the value associated with an option is *not* a function, the it will be returned as a result should the option be matched to a choice.
+If the value associated with an option is *not* a function, then it will be returned as a result should the option be matched to a choice.
 
 ```lua
 local result = choose( "bar" ) {
