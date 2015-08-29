@@ -164,7 +164,7 @@ end
 By default, when the `choose()` statement matches a function option it will call the function and use its return value as the choice result. You can change this behaviour by passing in a settings table.
 
 ```lua
-choose(choice):from(myOptions, mySettings);
+choose( choice ) : from( myOptions, mySettings );
 ```
 
 If you don't specify any settings, the default settings will be used:
@@ -199,8 +199,6 @@ local fn = choose( "foo" ) : from( myFunctions, mySettings );
 fn() -- "foo"
 ```
 
-In this case, any function options will return the functions rather than their return values. This can be really handy when you want to choose a function from a list.
-
 ## Function parameters
 
 A side-effect of defining the options table separately is that functions won't have access to the scope from which the `choose()` statement is called.
@@ -215,7 +213,8 @@ local myOptions = {
 
 -- some time later...
 function whatever()
-    choose( "foo" ) : from( myOptions, nil, "bar" ); -- "foobar"
+    local suffix = "bar";
+    choose( "foo" ) : from( myOptions, nil, suffix ); -- "foobar"
 end
 ```
 
@@ -223,7 +222,7 @@ end
 
 ## Multiple choices
 
-You can perform multiple choices simply by passing additional parameters to the `choose()` statement, for example:
+You can perform multiple choices simply by passing additional parameters to the `choose` statement, for example:
 
 ```lua
 choose( choice1, choice2, ... ) { --[[ options list ]] }
@@ -251,7 +250,7 @@ for choiceNum, choiceResults in ipairs(results) do
 end
 ```
 
-The common use of multi-choice is to trigger multiple functions based on the multiple choices, rather than to inspect return values.
+Multi-choice is most commonly used to trigger multiple functions rather than gather multiple results.
 
 ## Cached choices
 
