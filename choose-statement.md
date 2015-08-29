@@ -11,7 +11,8 @@ choose "xyzzy" {
     [  "bar"  ] = print ;
     [ "xyzzy" ] = function(choice) print(choice..": Nothing happens.") end ;
     [  true   ] = false ;
-    [    6    ] = "I am not a number, I am a free man!" ;
+    [  "42"   ] = "This is the answer."
+    [   42    ] = "Unfortunately, no one knows what the question is." ;
     [ Default ] = "I have no idea what I am doing!" ;
     [   Nil   ] = error ;
 }
