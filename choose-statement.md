@@ -1,6 +1,6 @@
 > The `choose` pseudo-statement similar to the `switch..case` statements found in many other languages.
 
-*Installation instructions are at the bottom of this page.*
+*Installation instructions are at the bottom of this page. Alternates to this library can be found on the [Lua-users wiki](http://lua-users.org/wiki/SwitchStatement).*
 
 ## Syntax
 
