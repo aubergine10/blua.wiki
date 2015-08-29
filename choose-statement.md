@@ -4,7 +4,7 @@ The `choose` pseudo-statement similar to the `switch..case` statements found in 
 
 # Syntax
 
-```
+```lua
 result = choose(choice, ...) {
     [ option ] = value ;
     -- ...
