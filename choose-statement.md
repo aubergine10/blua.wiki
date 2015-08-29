@@ -1,4 +1,4 @@
-> The `choose` pseudo-statement similar to the `switch..case` statements found in many other languages.
+> The `choose` pseudo-statement similar to the `switch..case` statements found in many other languages. The main difference is that it doesn't automatically 'fall-through' to subsequent statements (as such, no `break` statements are required).
 
 *Installation instructions are at the bottom of this page. Alternates to this library can be found on the [Lua-users wiki](http://lua-users.org/wiki/SwitchStatement).*
 
