@@ -1,4 +1,4 @@
-The `choose` pseudo-statement similar to the `switch..case` statements found in many other languages.
+> The `choose` pseudo-statement similar to the `switch..case` statements found in many other languages.
 
 *Installation instructions are at the bottom of this page.*
 
@@ -85,7 +85,7 @@ local a, b = choose( "foo" ) {
 -- a == 1, b == 2
 ```
 
-*Note: Values with a `__call()` metamethod will **not** be treated as function options. To alter this behaviour, see "Callable or not?" section later in this guide.*
+*Note: Values with a `__call()` metamethod will **not** be treated as function options. To alter this behaviour, see "Callable or not?" section later in this guide*.
 
 ### Primitive options
 
