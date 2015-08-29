@@ -12,7 +12,7 @@ result = choose(choice, ...) {
     [ option  ] = value ;
     -- ...
     [ Default ] = value ; --> if no `option` matches `choice`
-    [   Nil   ] = value ; --> if choice is `nil`
+    [   Nil   ] = value ; --> if `choice` is `nil`
 }
 
 result = choose(choice, ...) {
