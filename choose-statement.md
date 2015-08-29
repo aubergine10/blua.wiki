@@ -2,12 +2,12 @@ This is a pseudo-statement similar to the `switch..case` statements found in man
 
 ```lua
 choose "foo" {
-    [   "foo" ] = next ,
-    [   "bar" ] = print , -- foo  bar
-    [ "xyzzy" ] = function(c,o) print(o..": Nothing happens.") end ,
-    [    true ] = false ,
-    [ Default ] = "I have no idea what I am doing!" ,
-    [     Nil ] = error
+    "foo"    ,  next  ;
+    "bar"    ,  print ; -- foo  bar
+    "xyzzy"  ,  function(c,o) print(o..": Nothing happens.") end ;
+    true     ,  false ;
+    Default  ,  "I have no idea what I am doing!" ;
+    Nil      ,  error ;
 }
 ```
 
@@ -39,7 +39,7 @@ To use `choose()` you'll need Lua 5.1 or above, and the environment that blua is
 This feature is much easier to use if you expose the globals `choose`, `Default` and `Nil`:
 
 ```lua
-blua.toglobal(_G, "choose", "Default", "Nil");
+-- to follow
 ```
 
 If you don't you'll need to prefix those items with `blua.`, for example `blua.choose()`. See [Globals](Globals.md) for more details.
@@ -48,15 +48,15 @@ If you don't you'll need to prefix those items with `blua.`, for example `blua.c
 
 ```lua
 choose( choice ) {
-    [ option1 ] = function() return "foo" end ,
-    [ option2 ] = "bar" ,
+    option1  ,  function() return "foo" end ;
+    option2  ,  "bar" ;
     -- etc...
 }
 ```
 
 If the `choice` matches an `option`, the corresponding value will be selected.
 
-As you can see, the structure that contains the options and their values is just a normal table – so all normal table conventions apply within that structure.
+As you can see, the structure that contains the options and their values is just a normal table used as an array; all normal table conventions apply within that structure (including the use of semicolons as an alternative to commas).
 
 ## Function options
 
@@ -64,8 +64,20 @@ Functions will be passed a single parameter – the value of `choice` that cause
 
 ```lua
 choose( choice ) {
-    [ option1 ] = function( choice ) ... end ,
+    option1  ,  function( choice ) print(choice) end ;
     -- etc...
+}
+```
+
+You can also use references to existing functions:
+
+```lua
+local function foo(choice) print(choice) end;
+
+choose( choice ) {
+    option1  ,  foo ;
+    -- etc...
+}
 ```
 
 *Note: As we'll see in later sections, there are actually some additional parameters depending on how you use the statement*.
@@ -74,8 +86,9 @@ Functions can provide return values, which can be collected by the calling scrip
 
 ```lua
 local a, b = choose( choice ) {
-    [ option1 ] = function( choice ) return 1, 2 end ,
+    option1  ,  function( choice ) return 1, 2 end ;
     -- etc...
+}
 ```
 
 In the example above, `a` = `1` and `b` = `2` (assuming `choice==option1`). If no options match `choice` then a single `nil` will be returned.
@@ -86,8 +99,9 @@ If the value associated with an option is *not* a function, the option value wil
 
 ```lua
 local result = choose( choice ) {
-    [ option1 ] = "this will be result if choice == option1" ,
+    option1  ,  "this will be result if choice == option1" ;
     -- etc...
+}
 ```
 
 You can assign tables, numbers, strings, boolean or anything else to an option.
@@ -100,9 +114,9 @@ If an option is chosen that has a value `next` then the value of the subsequent 
 
 ```lua
 choose( "human" ) {
-    [ "human" ] = next ,
-    [ "ebola" ] = next ,
-    [ "virus" ] = function( ... ) return ... end ,
+    "human"  ,  next ;
+    "ebola"  ,  next ;
+    "virus"  ,  function( ... ) return ... end ;
     -- etc...
 }
 ```
@@ -125,14 +139,12 @@ You can provide a default option that will be used if none of the other options 
 
 ```lua
 choose( "spiderman" ) {
-    [ "aquaman" ] = "How can Aquaman control whales? Whales are mammals." ,
-    [  Default  ] = "Some other superhero"
+    "aquaman" , "How can Aquaman control whales? Whales are mammals." ;
+    Default   , "Some other superhero" ;
 }
 ```
 
-In the example above, there are no options matching to the choice of `"spiderman"`, so the `Default` option will be used instead.
-
-*Note: The `Default` option **must** be specified in square brackets to prevent it being treated as a string literal*.
+In the example above, there are no options matching the choice of `"spiderman"`, so the `Default` option will be used instead.
 
 If the value associated with `Default` is a function, the first parameter will be the original choice (eg. `"spiderman"`) and the second parameter will be the pseudo-keyword `Default`.
 
@@ -145,18 +157,16 @@ If a `choice` is not specified in the `choose()` statement, or the value of `cho
 If you would like to handle the `nil` scenario separately, you can specify a `Nil` (*with an uppercase "N"*) option:
 
 ```lua
-local superhero; -- oops, forgot to assign a value!
+local superhero; -- oops, forgot to assign a value! superhero == nil
 
 choose( superhero ) {
-    [ "aquaman" ] = "How can Aquaman control whales? Whales are mammals." ,
-    [  Default  ] = "Some other superhero" ,
-    [    Nil    ] = "These are not the droids you are looking for"
+    "aquaman" , "How can Aquaman control whales? Whales are mammals." ;
+    Default   , "Some other superhero" ;
+    Nil       , "These are not the droids you are looking for" ;
 }
 ```
 
 In the example above, `superhero` doesn't have a value so the statement would normally try and match it to the `Default` option. However, because we've specified a `Nil` option, that will be matched instead.
-
-*Note: The `Nil` option **must** be specified in square brackets to prevent it being treated as a string literal*.
 
 If the value associated with `Nil` is a function, the second parameter will be `Nil`. The first parameter will usually be `nil`, except when the `Nil` option was reached due to prior fall-through options in which case it will be the value of the choice that caused that to happen.
 
@@ -174,9 +184,9 @@ To avoid this issue you can define the options table (and, if applicable, its fu
 
 ```lua
 local myOptions = {
-    [ "aquaman" ] = "How can Aquaman control whales? Whales are mammals." ,
-    [  Default  ] = "Some other superhero" ,
-    [    Nil    ] = "These are not the droids you are looking for"
+    "aquaman" , "How can Aquaman control whales? Whales are mammals." ;
+    Default   , "Some other superhero" ;
+    Nil       , "These are not the droids you are looking for" ;
 }
 
 -- some time later...
@@ -201,8 +211,8 @@ If you don't specify any settings, the default settings will be used:
 
 The properties of the settings table are:
 
-* functions – option values of type `"function"` ("function options")
-* metacall – option values with a `__call()` metamethod
+* `functions` – option values of type `"function"` ("function options")
+* `metacall` – option values with a `__call()` metamethod
 
 The boolean property value determines what will happen to the associated option type:
 
@@ -215,8 +225,8 @@ For example, if you wanted `choose()` to return functions rather than calling th
 local mySettings = { functions = false, metacall = false }
 
 local myFunctions = {
-    foo = function() print("foo") end ,
-    bar = function() print("bar") end ,
+    foo , function() print("foo") end ;
+    bar , function() print("bar") end ;
     -- etc...
 }
 
@@ -236,96 +246,49 @@ To overcome this you can use pass one or more additional parameters to functions
 ```lua
 local myOptions = {
     -- snip --
-    [ "virus" ] = function(o,c,name) return name end ,
+    "virus" , function(o,c,name) return name end ;
     -- snip --
 }
 
 -- some time later...
 function whatever()
-    local result = choose("virus"):from(myOptions, nil, "human");
+    local result = choose("virus"):from(myOptions, nil, "flibber");
 end
 ```
 
-In the example above, `result` would have the value `"human"`.
+In the example above, `result` would have the value `"flibber"`.
 
 *Note: The `nil` in the example is just to skip over the callable settings parameter (it will use default settings if `nil` or you can specify custom settings if desired*).
 
 So, we started off saying the function options could only have one parameter, then we added a second, and now we just showed that you can add potentially thousands of your own parameters. Well, that escalated quickly!
-
-## Optimising options
-
-When using `next` fall-through options, the `choose()` statement has to iterate multiple items to locate a return value. You can remove this latency by optimising the options table as follows:
-
-```lua
-local myOptions = {
-    [ "human" ] = next ,
-    [ "ebola" ] = next ,
-    [ "virus" ] = function(c,o) return o end ,
-    -- etc...
-}
-
-choose.optimise(myOptions);
-```
-
-After calling `choose.optimise()` any fall-through options will have their `next` replaced with the function or primitive option that they would ultimately result in.
-
-For example, in the example above, the result would look like this:
-
-```lua
-{
-    [ "human" ] = function(c,o) return o end ,
-    [ "ebola" ] = function(c,o) return o end ,
-    [ "virus" ] = function(c,o) return o end ,
-    -- etc...
-}
-```
-
-There is a side effect of optimising your options table – the second parameter of function options will be the option that was first matched.
-
-Pre-optimisation, return values for various choices would look like:
-
-* "human" -> "virus"
-* "ebola" -> "virus"
-* "virus" -> "virus"
-
-Post-optimisation, the return values for various choices would look like:
-
-* "human" -> "human"
-* "ebola" -> "ebola"
-* "virus" -> "virus"
-
-If this is undesirable, you can skip function option optimisation (but still optimise everything else) by providing a second parameter in `choose.optimise()` as follows:
-
-```lua
-local mySettings = {functions = true, metacall = false};
-
-choose.optimise(myOptions, mySettings);
-```
-
-The `mySettings` value should be a table in the same format as that described in the "Callable or not?" section earlier. Setting `functions` to `true` will **prevent** optimisation of function options.
-
-If no settings are provided, everything – including function options – will be optimised.
 
 ## Multiple choices
 
 You can perform multiple choices simply by passing additional parameters to the `choose()` statement, for example:
 
 ```lua
-choose( choice1, choice2, ... ) { ... }
+choose( choice1, choice2, ... ) { --[[ options list ]] }
 
 -- or, preferred...
 
 choose( choice1, choice2, ...):from(myOptions)
 ```
 
-Because there are now multiple results, and function options might provide multiple return values, the results are packed in to a nested array. If an option returns a nil value it can cause gaps in the array, so iterate the results using `pairs` instead of `ipairs`. 
+Because there are now multiple results, and function options might provide multiple return values, the results are packed in to a nested array. 
 
 ```lua
 local results = choose( choice1, choice2, ... ):from(myOptions);
 
--- iterate choice results
-for choiceNum, returns in pairs(results) do
-    -- 'returns' is a numerically indexed array of return values for choice 'choiceNum'
+-- get array of results for choice2:
+local choice2results = results[2];
+
+-- iterate all results for all choices:
+for choiceNum, choiceResults in ipairs(results) do
+   -- remember that choiceResults is a table...
+   -- containing numerically indexed return values
+   for resultNum, resultValue in ipairs(choiceResults) do
+      -- do stuff
+   end
 end
 ```
 
@@ -349,8 +312,8 @@ end
 
 -- example call:
 doStuff{
-   first = "do this first" ,
-   second = "do this second" ,
+   "first"  , "do this first"  ;
+   "second" , "do this second" ;
    -- etc...
 }
 ```
