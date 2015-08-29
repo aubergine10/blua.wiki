@@ -9,13 +9,17 @@
 
 ```lua
 result = choose(choice, ...) {
-    [ option ] = value ;
+    [ option  ] = value ;
     -- ...
+    [ Default ] = value ; --> if no `option` matches `choice`
+    [   Nil   ] = value ; --> if choice is `nil`
 }
 
 result = choose(choice, ...) {
     option , next  ; --> fall-through
     option , value ;
+    Default, value ;
+      Nil  , value ;
     [next] = next  ; --> token (required)
 }
 
