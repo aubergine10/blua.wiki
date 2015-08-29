@@ -4,6 +4,9 @@ The `choose` pseudo-statement similar to the `switch..case` statements found in 
 
 # Syntax
 
+* `choice`, `option` and `value` can be any data type
+* `result` will be expression list if single choice, or nested table if multiple choice
+
 ```lua
 result = choose(choice, ...) {
     [ option ] = value ;
