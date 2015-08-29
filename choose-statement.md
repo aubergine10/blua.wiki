@@ -4,7 +4,7 @@
 
 ## Syntax
 
-* `choice`, `option` and `value` can be any data type
+* `choice`, `option` and `value` can be any type except `nil`
 * `result` will be expression list if single choice, or nested table if multiple choice
 
 ```lua
