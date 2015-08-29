@@ -8,20 +8,20 @@
 * `result` will be expression list if single choice, or nested table if multiple choice
 
 ```lua
-result = choose(choice[, ...]) {
+result = choose(choice, ...) {
     [ option ] = value ;
     -- ...
 }
 
-result = choose(choice[, ...]) {
+result = choose(choice, ...) {
     option , next  ; --> fall-through
     option , value ;
-    [next] = next  ; --> token
+    [next] = next  ; --> token (required)
 }
 
-result = choose(choice, ...):from(options[, settings[, ...]])
+result = choose(choice, ...):from(options, settings, ...)
 
-result = choose.from(choices, options[, settings[, ...]])
+result = choose.from(choices, options, settings, ...)
 ```
 
 ## Basic use
