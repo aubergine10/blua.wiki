@@ -4,7 +4,9 @@
 
 ## Syntax
 
-* `choice`, `option` and `value` can be any non-`nil` type (tables, numbers, functions, etc.)
+* `choice`, which can be any type, is matched with an `option` to return or call its `value`
+* `option` and `value` can be any non-`nil` type (tables, numbers, functions, etc.)
+** `Nil` can be used as a placeholder for `nil` in `option` and `value` expressions
 * `result` will be expression list if single choice, or nested table if multiple choice
 
 ```lua
