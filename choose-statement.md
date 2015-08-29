@@ -26,7 +26,7 @@ result = choose.from(choices, options, settings, ...)
 
 ## Basic use
 
-If the `choice` matches an `[ option ]`, the corresponding value will be chosen.
+If the `choice` matches an `[ option ]`, the corresponding `value` will be chosen.
 
 ```lua
 choose "xyzzy" {
