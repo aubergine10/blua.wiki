@@ -156,13 +156,13 @@ If the matched option is a function, it will receive a second parameter (actuall
 function( choice, option ) --[[ do stuff ]] end
 ```
 
-The first parameter, `choice`, is the choice specified in the `choose()` statement. In the example above, it will have a value of `"human"`.
+The first parameter, `choice`, is the choice specified in the `choose` statement. In the example above, it will have a value of `"human"`.
 
 The second parameter, `option`, is the option that was eventually matched to invoke the function. In the example above, it will have a value of `"virus"`.
 
 ## Cached options
 
-In the examples shown so far, we've defined a table and functions as part of the `choose()` statement. While this approach is convenient, it is not efficient; every time the statement is used additional RAM allocation and closures will be generated, impairing performance of your script.
+In the examples shown so far, we've defined a table and functions as part of the `choose` statement. While this approach is convenient, it is not efficient; every time the statement is used additional RAM allocation and closures will be generated, impairing performance of your script.
 
 To avoid this issue you can define the options table (and, if applicable, its functions) separately and then pass it in to the choose statement using the `:from()` method like this:
 
@@ -181,7 +181,7 @@ end
 
 ## Callable or not?
 
-By default, when the `choose()` statement matches a function option it will call the function and use its return value as the choice result. You can change this behaviour by passing in a settings table.
+By default, when the `choose` statement matches a function option it will call the function and use its return value as the choice result. You can change this behaviour by passing in a settings table.
 
 ```lua
 choose( choice ) : from( myOptions, mySettings );
@@ -203,7 +203,7 @@ The boolean property value determines what will happen to the associated option 
 * `true` – call the `function` or `__call()` metamethod (as applicable) and use its return value as the option result
 * `false` (or `nil`) – treat the option value as a primitive and use it as the option result
 
-For example, if you wanted `choose()` to return functions rather than calling them, you could do this:
+For example, if you wanted `choose` to return functions rather than calling them, you could do this:
 
 ```lua
 local mySettings = { functions = false, metacall = false }
@@ -221,7 +221,7 @@ fn() -- "foo"
 
 ## Function parameters
 
-A side-effect of defining the options table separately is that functions won't have access to the scope from which the `choose()` statement is called.
+A side-effect of defining the options table separately is that functions won't have access to the scope from which the `choose` statement is called.
 
 To overcome this you can use pass one or more additional parameters to functions:
 
@@ -317,4 +317,4 @@ _G.Nil, _G.Default = choose.Nil, choose.Default
 
 ## Environment
 
-To use `choose` you'll need Lua 5.1 or above, and the environment that blua is loaded into must expose the following native Lua functions: `assert`, `ipairs`, `next`, `setmetatable` and `table.unpack` (or `unpack` if using Lua 5.1).
+To use `choose` you'll need Lua 5.1 or above, and the environment that blua is loaded into must expose the following native Lua functions: `assert`, `ipairs`, `next`, `select`, `setmetatable` and `table.unpack` (or `unpack` if using Lua 5.1).
