@@ -284,7 +284,15 @@ Download blua_choose.lua, and its dependency blua_utils.lua, and place in your p
 ```lua
 local choose = require 'blua_choose'
 
-choose.exposeTo(_G); -- make `choose`, `Nil` and `Default` globally accessible
+choose "hello" {
+    [ "hello" ] = function(choice) print(choice.."world") end ;
+}
+```
+
+If you want to use the `Nil` and `Default` options you'll need to expose those globally:
+
+```lua
+_G.Nil, _G.Default = choose.Nil, choose.Default
 ```
 
 ## Environment
