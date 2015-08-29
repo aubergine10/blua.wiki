@@ -2,7 +2,7 @@ The `choose` pseudo-statement similar to the `switch..case` statements found in 
 
 *Installation instructions are at the bottom of this page.*
 
-# Syntax
+## Syntax
 
 * `choice`, `option` and `value` can be any data type
 * `result` will be expression list if single choice, or nested table if multiple choice
@@ -24,7 +24,7 @@ result = choose(choice, ...):from(options, settings, ...)
 result = choose.from(choices, options, settings, ...)
 ```
 
-# Basic use
+## Basic use
 
 If the `choice` matches an `[ option ]`, the corresponding value will be chosen.
 
@@ -50,7 +50,7 @@ choose (true) {
 }
 ```
 
-## Function options
+### Function options
 
 Functions will be called if the choice matches the associated option.
 
@@ -87,7 +87,7 @@ local a, b = choose( "foo" ) {
 
 *Note: Values with a `__call()` metamethod will **not** be treated as function options. To alter this behaviour, see "Callable or not?" section later in this guide.*
 
-## Primitive options
+### Primitive options
 
 If the value associated with an option is *not* a function, the it will be returned as a result should the option be matched to a choice.
 
@@ -100,7 +100,7 @@ local result = choose( "bar" ) {
 -- result == "emporium of fine ales"
 ```
 
-## Default option
+### Default option
 
 You can provide a default option that will be used if none of the other options match your choice.
 
@@ -113,7 +113,7 @@ choose( "spiderman" ) {
 
 In the example above, there are no options matching the choice of `"spiderman"`, so the `Default` option will be used instead.
 
-## Nil option
+### Nil option
 
 If a `choice` is not specified in the `choose` statement, or the value of `choice` equates to `nil`, the statement will automatically match to the `Default` option (if present).
 
@@ -131,11 +131,11 @@ local result = choose( superhero ) {
 -- result == "These are not the droids you are looking for"
 ```
 
-# Advanced Use
+## Advanced Use
 
 There are some additional ways to use the `choose` statement...
 
-## Fall-through options
+### Fall-through options
 
 If you want to use fall-through options, you'll have to use a *numerically ordered table* (because Lua doesn't maintain order of named references, and we need to know the order to determine which option is 'next'):
 
@@ -163,7 +163,7 @@ The first parameter, `choice`, is the choice specified in the `choose` statement
 
 The second parameter, `option`, is the option that was eventually matched to invoke the function. In the example above, it will have a value of `"virus"`.
 
-## Cached options
+### Cached options
 
 In the examples shown so far, we've defined a table and functions as part of the `choose` statement. While this approach is convenient, it is not efficient; every time the statement is used additional RAM allocation and closures will be generated, impairing performance of your script.
 
@@ -182,7 +182,7 @@ function whatever(choice)
 end
 ```
 
-## Callable or not?
+### Callable or not?
 
 By default, when the `choose` statement matches a function option it will call the function and use its return value as the choice result. You can change this behaviour by passing in a settings table.
 
@@ -222,7 +222,7 @@ local fn = choose( "foo" ) : from( myFunctions, mySettings );
 fn() -- "foo"
 ```
 
-## Function parameters
+### Function parameters
 
 A side-effect of defining the options table separately is that functions won't have access to the scope from which the `choose` statement is called.
 
@@ -243,7 +243,7 @@ end
 
 *Note: The `nil` in the example is just to skip over the callable settings parameter (it will use default settings).*
 
-## Multiple choices
+### Multiple choices
 
 You can perform multiple choices simply by passing additional parameters to the `choose` statement, for example:
 
@@ -275,7 +275,7 @@ end
 
 Multi-choice is most commonly used to trigger multiple functions rather than gather multiple results.
 
-## Cached choices
+### Cached choices
 
 Normally the options are static and the choices vary. However, if you have the opposite scenario it's possible to pass cached choices to the `choose` statement as follows:
 
@@ -298,7 +298,7 @@ doStuff {
 -- "2"
 ```
 
-# Installation
+## Installation
 
 (Lua Rock not yet published.)
 
@@ -318,6 +318,6 @@ If you want to use the `Nil` and `Default` options you'll need to expose those g
 _G.Nil, _G.Default = choose.Nil, choose.Default
 ```
 
-## Environment
+### Environment
 
 To use `choose` you'll need Lua 5.1 or above, and the environment that blua is loaded into must expose the following native Lua functions: `assert`, `ipairs`, `next`, `select`, `setmetatable` and `table.unpack` (or `unpack` if using Lua 5.1).
