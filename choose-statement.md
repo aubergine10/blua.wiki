@@ -2,6 +2,25 @@ The `choose` pseudo-statement similar to the `switch..case` statements found in 
 
 *Installation instructions are at the bottom of this page.*
 
+# Syntax
+
+```
+result = choose(choice, ...) {
+    [ option ] = value ;
+    -- ...
+}
+
+result = choose(choice, ...) {
+    option , next  ; --> fall-through
+    option , value ;
+    [next] = next  ; --> token
+}
+
+result = choose(choice, ...):from(options, settings, ...)
+
+result = choose.from(choices, options, settings, ...)
+```
+
 # Basic use
 
 If the `choice` matches an `[ option ]`, the corresponding value will be chosen.
