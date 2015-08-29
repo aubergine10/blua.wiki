@@ -302,6 +302,24 @@ doStuff {
 -- "2"
 ```
 
+## Examples
+
+### Choose library based on Lua version
+
+```lua
+local lib = choose(_VERSION) {
+    "Lua 5.3" , next, --> fall-through to 5.2
+    "Lua 5.2" , "my_lib_52";
+    "Lua 5.1" , "my_lib_51";
+
+     Default  , function(ver) error(ver..' not supported',2) end;
+
+     [ next ] = next;
+}
+
+lib = require lib
+```
+
 ## Installation
 
 (Lua Rock not yet published.)
