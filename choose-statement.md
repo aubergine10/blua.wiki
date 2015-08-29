@@ -320,6 +320,45 @@ local lib = choose(_VERSION) {
 lib = require lib
 ```
 
+### Handling UI events in Corona
+
+```lua
+local scenes = {}
+
+scenes.mainmenu = { 
+    [ "play"  ] = function()
+                      director:changeScene( "levelselect", "fade" )
+                  end;
+    [ "instr" ] = function()
+                      director:changeScene( "instructions", "fade" )
+                  end;
+    [ "cred"  ] = function()
+                      director:changeScene( "credits", "fade" )
+                  end;
+    [ Default ] = function(event)
+                      print( "Button is undefined (default)!" )
+                  end;
+}
+scenes.levelselect = {
+    --snip--
+}
+scenes.instructions = {
+    --snip--
+}
+scenes.credits = {
+    --snip--
+}
+
+function buttonHandler( event )
+    if event.phase == "release" then
+        -- get name of current scene
+        local currentScene = composer.getSceneName( "current" );
+        -- choose relevant action to perform
+        choose( event.id ):from( scenes[currentScene] );
+    end
+end
+```
+
 ## Installation
 
 (Lua Rock not yet published.)
