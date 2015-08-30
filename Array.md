@@ -23,31 +23,20 @@ Iterate array elements backwards, from end to start.
 
 ### :sortedby( sorter, reverse, from, to )
 
-## Adding items
+## Adding
 
-### :overlay( items, at, from, to )
-
-Adds a list of items to the array, overwriting existing items where applicable.
-
-### :paste( items, at, from, to )
-
-Inserts a list of items in to the array.
-
-### :pastebefore( ... )
-
-Inserts a list of values at the start of the array.
-
-### :pastevals( at, ... )
-
-Inserts a list of values within the array.
-
-### :pasteafter( ... )
-
-Inserts a list of values at the end of the array.
-
-### :splice( at, items, removeLen )
-
-Adds and removes items from the array.
+* `paste( items, startAt, iFrom, iTo )` - insert anywhere
+ * `pasteVals( startAt, ... )`
+* `pasteBefore( items, iFrom, iTo )` - insert at start
+ * `pasteValsBefore( ... )`
+ * `unshift( ... )` – _alias: `pasteValsBefore()`_
+* `pasteAfter( items, iFrom, iTo )` - append to end
+ * `pasteValsAfter( ... )`
+ * `push( ... )` – _alias: `pasteValsAfter()`_
+* `pasteOver( items, startAt, iFrom, iTo )` - add anywhere, overwriting existing items if applicable
+ * `pasteValsOver( startAt, ... )`
+* `splice( startAt, cutLen, items, iFrom, iTo )` - replace existing items with a new set of items
+ * `spliceVals( startAt, cutLen, ... )`
 
 ## Copying items
 
