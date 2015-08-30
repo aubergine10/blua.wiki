@@ -376,7 +376,7 @@ choose "hello" {
 }
 ```
 
-If you want to use the `Nil` and `Default` options you'll need to expose those globally:
+If you want to use the `Nil` and `Default` options it's worth exposing them globally:
 
 ```lua
 _G.Nil, _G.Default = choose.Nil, choose.Default
