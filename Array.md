@@ -23,7 +23,7 @@ Iterate array elements backwards, from end to start.
 
 ### :sortedby( sorter, reverse, from, to )
 
-## Adding
+## Add
 
 * `paste( items, startAt, iFrom, iTo )` - insert anywhere
  * `pasteVals( startAt, ... )`
@@ -38,7 +38,7 @@ Iterate array elements backwards, from end to start.
 * `splice( startAt, cutLen, items, iFrom, iTo )` - replace existing items with a new set of items
  * `spliceVals( startAt, cutLen, ... )`
 
-## Copying items
+## Copy
 
 ### :copy( from, to )
 
