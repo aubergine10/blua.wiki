@@ -23,38 +23,32 @@ Iterate array elements backwards, from end to start.
 
 ### :sortedby( sorter, reverse, from, to )
 
-## Add
+### Copy
 
-* `paste( items, startAt, iFrom, iTo )` - insert anywhere
+* `copy( startAt, endAt )`
+ * `copySome( startAt, copyLen )`
+* `copyFirst( copyLen )`
+* `copyLast( copyLen )`
+* `copyTo( target, insertAt, srcStartAt, srcEndAt )`
+
+### Paste
+
+* `paste( items, startAt, srcStartAt, srcEndAt )` - insert anywhere
  * `pasteVals( startAt, ... )`
-* `pasteBefore( items, iFrom, iTo )` - insert at start
+* `pasteBefore( items, srcStartAt, srcEndAt )` - insert at start
  * `pasteValsBefore( ... )`
  * `unshift( ... )` – _alias: `pasteValsBefore()`_
-* `pasteAfter( items, iFrom, iTo )` - append to end
+* `pasteAfter( items, srcStartAt, srcEndAt )` - append to end
  * `pasteValsAfter( ... )`
  * `push( ... )` – _alias: `pasteValsAfter()`_
-* `pasteOver( items, startAt, iFrom, iTo )` - add anywhere, overwriting existing items if applicable
+* `pasteOver( items, startAt, srcStartAt, srcEndAt )` - add anywhere, overwriting existing items if applicable
  * `pasteValsOver( startAt, ... )`
-* `splice( startAt, cutLen, items, iFrom, iTo )` - replace existing items with a new set of items
+* `splice( startAt, cutLen, items, srcStartAt, srcEndAt )` - replace existing items with a new set of items
  * `spliceVals( startAt, cutLen, ... )`
 
-## Copy
+---
 
-### :copy( from, to )
-
-Copies items from the array.
-
-### :copyfirst( count )
-
-Copies items from the start of the array.
-
-### :copysome( from, count )
-
-Copies items from the array.
-
-### :copylast( count )
-
-Copies items from the end of the array.
+* moveTo( target, insertAt, iFrom, iTo )
 
 ## Searching items
 
