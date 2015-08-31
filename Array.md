@@ -1,167 +1,112 @@
 > Very much under construction, just dumping info here at moment.
 
-# Array class
-
 Stores and manipulates a series of values that are sequentially ordered by numeric indices (keys).
 
-## Environment
+## Inheritance
 
-## Globals
+* Table
+* Object
 
+## Array class
 
-## Iterating items
+### Properties
 
-The following iterators are ideally suited to arrays: [ipairs](), [bipairs](bipairs.md), [ripairs](ripairs.md) and [spairs](spairs.md).
+* `Array.isClass` -- `true`
 
-### :forwards( from, to )
+### Methods
 
-Iterate array elements forwards, from start to end.
+* `Array()` -- create a new array instance
+* `Array:new()` -- create a new array instance
+* `Array:extend()` -- create a new subclass
+* `Array:extends()` -- 
+* `Array:implode()`
 
-### :backwards( from, to )
+### Events
 
-Iterate array elements backwards, from end to start.
+* `__call()`
+* `__tostring()`
 
-### :sortedby( sorter, reverse, from, to )
 
-### Copy
+## Array instances
 
-* `copy( startAt, endAt )`
- * `copySome( startAt, copyLen )`
-* `copyFirst( copyLen )`
-* `copyLast( copyLen )`
-* `copyTo( target, insertAt, srcStartAt, srcEndAt )`
 
-### Paste
+### Properties
 
-* `paste( items, startAt, srcStartAt, srcEndAt )` - insert anywhere
- * `pasteVals( startAt, ... )`
-* `pasteBefore( items, srcStartAt, srcEndAt )` - insert at start
- * `pasteValsBefore( ... )`
- * `unshift( ... )` – _alias: `pasteValsBefore()`_
-* `pasteAfter( items, srcStartAt, srcEndAt )` - append to end
- * `pasteValsAfter( ... )`
- * `push( ... )` – _alias: `pasteValsAfter()`_
-* `pasteOver( items, startAt, srcStartAt, srcEndAt )` - add anywhere, overwriting existing items if applicable
- * `pasteValsOver( startAt, ... )`
-* `splice( startAt, cutLen, items, srcStartAt, srcEndAt )` - replace existing items with a new set of items
- * `spliceVals( startAt, cutLen, ... )`
+* `myArray.class` -- class instance library (Array)
+* `myArray.state` -- state library
+* `myArray.super` -- superclass instance library (Table)
+* `myArray.isArray` -- `true`
+* `myArray.isInstance` -- `true`
+* `myArray.isObject` -- `true`
+* `myArray.isTable` -- `true`
 
----
+### Methods
 
-* moveTo( target, insertAt, iFrom, iTo )
+#### Accessor methods
 
-## Searching items
+* `myArray:copy()`
+* `myArray:explode()`
+* `myArray:keys()`
+* `myArray:tostring()`
+* `myArray:values()`
+* `myArray:chunk()` -- create a new array consisting of `{k,v}` chunks
+* `myArray:find()` -- search the array
+* `myArray:count()` -- count items in the array (optionally using custom filter)
+* `myArray:has()` -- check for presence of specific item
+* `myArray:any()` -- check for presence of a matching item anywhere the array
+* `myArray:all()` -- check 
+* `myArray:random()`
 
-### :find( match, all, from, to, ... )
+#### Mutator methods
 
-Returns a list of matching items from the array.
+The following methods change the contents of the myArray:
+* `myArray:clear()`
+* `myArray:cut()`
+* `myArray:overwrite()` -- paste new items over existing items
+* `myArray:paste()` -- add new items to the array
+* `myArray:splice()` -- remove items from the array and insert new items in their place
+* `myArray:trim()` -- remove matching items from both ends of the array
+* `myArray:trimmer()` -- remove matching items from the array
 
-### :findfirst( match, ... )
+The following methods reorder the array index:
+* `myArray:drag()` -- relocate items within the array
+* `myArray:reverse()` -- reverse the array order
+* `myArray:shuffle()` -- randomly shuffle the array order
+* `myArray:sort()` -- reorder the array
 
-Returns a list of matching items from the start of the array.
+#### Iterator methods
 
-### :findlast( match, ... )
+The following iterators can be used in `for` loops:
+* `myArray:forwards()` -- traverse the array from 1 to #
+* `myArray:backwards()` -- traverse the array from # to 1
+* `myArray:sortedBy()` -- traverse the array in custom order
 
-Returns a list of matching items from the end of the array.
+* `myArray:map()` -- 
+* `myArray:pick()` -- 
 
-### :has( key )
+#### Events
 
-Returns true if the specified key exists in the array.
+* `myArray:__tostring()`
 
-### :any( match, ... )
+### States
 
-Returns true if any item in the array matches.
+* `default`
+* `readonly` -- removes all mutator methods
 
-### :all( match, ... )
+## Array generics
 
-Returns true if all items in the array match.
+Via the `array` library, array instance methods can also be used as generics on any array-like object. For example:
 
-### :random( from, to )
+```
+local str = 'foobar'
+local cut = array.cut( str, 2, 4 )
+print( str ) -- 'far'
 
-Returns a random item from the array.
-
-## Reordering items
-
-### :sort( sorter, ... )
-
-Sorts the array, optionally via a custom sorter.
-
-### :shuffle()
-
-Randomises the order of the array.
-
-### :reverse()
-
-Reverses the order of the array.
-
-### :drag( from, to, count )
-
-Moves a chain of items within the array.
-
-## Transposing items
-
-### :split( from, to )
-
-Splits the array in to a list of values.
-
-### :join( ... )
-
-Converts a list of values in to an array.
-
-### :keys()
-
-Returns an array of keys from the array.
-
-### :values()
-
-Returns an array of values from the array.
-
-### :map( converter, ... )
-
-Creates a new array based on values in the array.
-
-### :filter( match, from, to, ... )
-
-Creates a new array consisting of matched items from the array.
-
-## Removing items
-
-### :clear()
-
-Removes all items from the array.
-
-### :cut( from, to )
-
-Removes items from the array.
-
-### :cutfirst( count )
-
-Removes items from the start of the array.
-
-### :cutlast( count )
-
-Removes items from the end of the array.
-
-### :cutsome( from, count )
-
-Removes items from the array.
-
-### :splice( at, items, removeLen )
-
-Adds and removes items from the array.
-
-### :trim( match, ... )
-
-Removes matching items from start and end of array.
-
-### :trimfirst( match, ... )
-
-Removes matching items from the start of the array.
-
-### :trimlast( match, ... )
-
-Removes matching items from the end of the array.
-
-### :trimmer( match, from, to, all, ... )
-
-Removes matching items from the array.
+for k,v in array.forwards( str ) do
+  print( k, v ) -- '1 f', '2 a', '3 r'
+end
+
+local tbl = {}
+array.paste( tbl, cut )
+array.toString( tbl ) -- 'o,o,b'
+```
