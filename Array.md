@@ -21,8 +21,8 @@ Stores and manipulates a series of values that are sequentially ordered by numer
 
 ### Events
 
-* `__call()`
-* `__tostring()`
+* `__call()` -- see `Array()`
+* `__tostring()` -- eg. `'Array (table: 0x0002cf70)'`
 
 ### Inheritance
 
@@ -34,9 +34,9 @@ Stores and manipulates a series of values that are sequentially ordered by numer
 
 ### Properties
 
-* `myArray.class` -- class instance library (Array)
+* `myArray.class` -- array library
 * `myArray.state` -- state library
-* `myArray.super` -- superclass instance library (Table)
+* `myArray.super` -- superclass library
 * `myArray.isArray` -- `true`
 * `myArray.isInstance` -- `true`
 * `myArray.isObject` -- `true`
@@ -72,6 +72,7 @@ The following methods change the contents of the myArray:
 * `myArray:overwrite()` -- paste new items over existing items
 * `myArray:paste()` -- add new items to the array
 * `myArray:splice()` -- remove items, then insert new items in their place
+* `myArray:state()` -- alter instance state
 * `myArray:trim()` -- remove matching items from both ends of the array
 * `myArray:trimmer()` -- remove matching items from the array
 
@@ -90,14 +91,15 @@ The following methods reorder the array index:
 * `myArray:backwards()` -- traverse the array from last to first item
 * `myArray:sortedBy()` -- traverse the array in custom order
 
-#### Events
+#### Event methods
 
 * `myArray:__tostring()` -- eg. `'array (table: 0x0002cf70)'`
 
 ### States
 
-* `default` -- 
-* `readonly` -- removes all mutator methods
+* `mode_default` -- normal functionality
+* `mode_readonly` -- disable mutator methods
+* `feature_concat` -- allow arrays to be concatenated with `..`
 
 ## Array library
 
