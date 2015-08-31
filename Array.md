@@ -46,10 +46,7 @@ Stores and manipulates a series of values that are sequentially ordered by numer
 
 * `myArray:copy()`
 * `myArray:explode()`
-* `myArray:keys()`
 * `myArray:tostring()`
-* `myArray:values()`
-* `myArray:chunk()` -- create a new array consisting of `{k,v}` chunks
 * `myArray:find()` -- search the array
 * `myArray:count()` -- count items in the array (optionally using custom filter)
 * `myArray:has()` -- check for presence of specific item
@@ -74,15 +71,20 @@ The following methods reorder the array index:
 * `myArray:shuffle()` -- randomly shuffle the array order
 * `myArray:sort()` -- reorder the array
 
-#### Iterator methods
+#### Translator methods
 
-The following iterators can be used in `for` loops:
-* `myArray:forwards()` -- traverse the array from 1 to #
-* `myArray:backwards()` -- traverse the array from # to 1
-* `myArray:sortedBy()` -- traverse the array in custom order
-
+* `myArray:chunk()` -- create a new array consisting of `{k,v}` chunks
+* `myArray:each()` -- 
+* `myArray:keys()` --
 * `myArray:map()` -- 
 * `myArray:pick()` -- 
+* `myArray:values()` --
+
+#### Iterator methods
+
+* `myArray:forwards()` -- traverse the array from first to last item
+* `myArray:backwards()` -- traverse the array from last to first item
+* `myArray:sortedBy()` -- traverse the array in custom order
 
 #### Events
 
@@ -90,7 +92,7 @@ The following iterators can be used in `for` loops:
 
 ### States
 
-* `default`
+* `default` -- 
 * `readonly` -- removes all mutator methods
 
 ## Array generics
