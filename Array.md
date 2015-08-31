@@ -2,30 +2,32 @@
 
 Stores and manipulates a series of values that are sequentially ordered by numeric indices (keys).
 
-## Inheritance
-
-* Table
-* Object
-
 ## Array class
 
 ### Properties
 
 * `Array.isClass` -- `true`
+* `Array.name` -- `'Array'`
 
 ### Methods
 
 * `Array()` -- create a new array instance
 * `Array:new()` -- create a new array instance
 * `Array:extend()` -- create a new subclass
-* `Array:extends()` -- 
-* `Array:implode()`
+* `Array:extends()` -- check if array extends a superclass
+* `Array:from()` -- create a new array from an array-like object
+* `Array:implement()` -- implement a mixin
+* `Array:implode()` -- create a new array from an expression list
 
 ### Events
 
 * `__call()`
 * `__tostring()`
 
+### Inheritance
+
+* Table
+* Object
 
 ## Array instances
 
@@ -42,17 +44,25 @@ Stores and manipulates a series of values that are sequentially ordered by numer
 
 ### Methods
 
+Note: The following methods are also available as generics in the `array` library.
+
 #### Accessor methods
 
-* `myArray:copy()`
-* `myArray:explode()`
-* `myArray:tostring()`
+* `myArray:copy()` -- returns a new array containing copied items
 * `myArray:find()` -- search the array
 * `myArray:count()` -- count items in the array (optionally using custom filter)
 * `myArray:has()` -- check for presence of specific item
-* `myArray:any()` -- check for presence of a matching item anywhere the array
-* `myArray:all()` -- check 
-* `myArray:random()`
+* `myArray:pick()` -- returns a new array containing matching items
+* `myArray:random()` -- return a random item from the array
+
+#### Translator methods
+
+* `myArray:chunk()` -- create a new array consisting of `{k,v}` chunks
+* `myArray:explode()` -- convert the array in to an expression list
+* `myArray:keys()` -- create a new array from the keys in the array
+* `myArray:map()` -- create a new array by iterating a translator function
+* `myArray:tostring()` -- convert the array in to a string
+* `myArray:values()` -- create a new array from the values in the array
 
 #### Mutator methods
 
@@ -71,33 +81,33 @@ The following methods reorder the array index:
 * `myArray:shuffle()` -- randomly shuffle the array order
 * `myArray:sort()` -- reorder the array
 
-#### Translator methods
-
-* `myArray:chunk()` -- create a new array consisting of `{k,v}` chunks
-* `myArray:each()` -- 
-* `myArray:keys()` --
-* `myArray:map()` -- 
-* `myArray:pick()` -- 
-* `myArray:values()` --
-
 #### Iterator methods
 
+* `myArray:all()` -- return true if all items match criteria
+* `myArray:any()` -- return true if any item matches criteria
+* `myArray:each()` -- apply a function to each item in the array
 * `myArray:forwards()` -- traverse the array from first to last item
 * `myArray:backwards()` -- traverse the array from last to first item
 * `myArray:sortedBy()` -- traverse the array in custom order
 
 #### Events
 
-* `myArray:__tostring()`
+* `myArray:__tostring()` -- eg. `'array (table: 0x0002cf70)'`
 
 ### States
 
 * `default` -- 
 * `readonly` -- removes all mutator methods
 
-## Array generics
+## Array library
 
-Via the `array` library, array instance methods can also be used as generics on any array-like object. For example:
+### Coercer
+
+* `array()` -- coerce an object to be array-like
+
+### Methods
+
+The `array` library provides generic forms of instance methods listed earlier; they can be used on any array-like object.
 
 ```lua
 local str = 'foobar'
