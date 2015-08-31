@@ -44,7 +44,7 @@ Stores and manipulates a series of values that are sequentially ordered by numer
 
 ### Methods
 
-Note: The following methods are also available as generics in the `array` library.
+_Note: The following methods are also available as generics in the `array` library._
 
 #### Accessor methods
 
@@ -66,9 +66,9 @@ Note: The following methods are also available as generics in the `array` librar
 
 #### Mutator methods
 
-The following methods change the contents of the myArray:
-* `myArray:clear()`
-* `myArray:cut()`
+The following methods change the contents of the array:
+* `myArray:clear()` -- remove all items from the array
+* `myArray:cut()` -- remove range of items from the array
 * `myArray:overwrite()` -- paste new items over existing items
 * `myArray:paste()` -- add new items to the array
 * `myArray:splice()` -- remove items, then insert new items in their place
