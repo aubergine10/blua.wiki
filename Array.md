@@ -48,21 +48,21 @@ _Note: The following methods are also available as generics in the `array` libra
 
 #### Accessor methods
 
-* `myArray:copy()` -- returns a new array containing copied items
-* `myArray:find()` -- search the array
-* `myArray:count()` -- count items in the array (optionally using custom filter)
-* `myArray:has()` -- check for presence of specific item
-* `myArray:pick()` -- returns a new array containing matching items
-* `myArray:random()` -- return a random item from the array
+* `myArray:copy()` :arrows_clockwise: -- returns a new array containing copied items
+* `myArray:find()` :arrows_clockwise: -- search the array
+* `myArray:count()` :arrows_clockwise: -- count items in the array (optionally using custom filter)
+* `myArray:has()` :arrows_clockwise: -- check for presence of specific item
+* `myArray:pick()` :arrows_clockwise: -- returns a new array containing matching items
+* `myArray:random()` :arrows_clockwise: -- return a random item from the array
 
 #### Translator methods
 
-* `myArray:chunk()` -- create a new array consisting of `{k,v}` chunks
-* `myArray:explode()` -- convert the array in to an expression list
-* `myArray:keys()` -- create a new array from the keys in the array
-* `myArray:map()` -- create a new array by iterating a translator function
-* `myArray:tostring()` -- convert the array in to a string
-* `myArray:values()` -- create a new array from the values in the array
+* `myArray:chunk()` :arrows_clockwise: -- create a new array consisting of `{k,v}` chunks
+* `myArray:explode()` :arrows_clockwise: -- convert the array in to an expression list
+* `myArray:keys()` :arrows_clockwise: -- create a new array from the keys in the array
+* `myArray:map()` :arrows_clockwise: -- create a new array by iterating a translator function
+* `myArray:tostring()` :arrows_clockwise: -- convert the array in to a string
+* `myArray:values()` :arrows_clockwise: -- create a new array from the values in the array
 
 #### Mutator methods
 
@@ -84,12 +84,13 @@ The following methods reorder the array index:
 
 #### Iterator methods
 
-* `myArray:all()` -- return true if all items match criteria
-* `myArray:any()` -- return true if any item matches criteria
-* `myArray:each()` -- apply a function to each item in the array
-* `myArray:forwards()` -- traverse the array from first to last item
-* `myArray:backwards()` -- traverse the array from last to first item
-* `myArray:sortedBy()` -- traverse the array in custom order
+* `myArray:all()` :arrows_clockwise: -- return true if all items match criteria
+* `myArray:any()` :arrows_clockwise: -- return true if any item matches criteria
+* `myArray:each()` :arrows_clockwise: -- apply a function to each item in the array
+* `myArray:between()` :arrows_clockwise: -- traverse the array between two indices
+* `myArray:forwards()` :arrows_clockwise: -- traverse the array from first to last item
+* `myArray:backwards()` :arrows_clockwise: -- traverse the array from last to first item
+* `myArray:sortedBy()` :arrows_clockwise: -- traverse the array in custom order
 
 #### Event methods
 
@@ -109,7 +110,7 @@ The following methods reorder the array index:
 
 ### Methods
 
-The `array` library provides generic forms of instance methods listed earlier; they can be used on any array-like object.
+The `array` library provides generic forms of instance methods marked with :arrows_clockwise:; they can be used on any array-like object.
 
 ```lua
 local str = 'foobar'
