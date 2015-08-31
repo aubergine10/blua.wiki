@@ -64,7 +64,7 @@ The following methods change the contents of the myArray:
 * `myArray:cut()`
 * `myArray:overwrite()` -- paste new items over existing items
 * `myArray:paste()` -- add new items to the array
-* `myArray:splice()` -- remove items from the array and insert new items in their place
+* `myArray:splice()` -- remove items, then insert new items in their place
 * `myArray:trim()` -- remove matching items from both ends of the array
 * `myArray:trimmer()` -- remove matching items from the array
 
