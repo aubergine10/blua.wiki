@@ -97,7 +97,7 @@ The following iterators can be used in `for` loops:
 
 Via the `array` library, array instance methods can also be used as generics on any array-like object. For example:
 
-```
+```lua
 local str = 'foobar'
 local cut = array.cut( str, 2, 4 )
 print( str ) -- 'far'
