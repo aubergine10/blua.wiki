@@ -25,6 +25,7 @@ p = Point( 3, 5 )
 p.new -- nil (static methods not propagated to instance)
 
 p.say() -- 3  5
+
 ```
 
 
