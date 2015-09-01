@@ -13,6 +13,8 @@ When you create a class, two objects will be returned:
 * **Interface** -- constructor and static methods/properties
 * **Library** -- instance method/properties
 
+_As a convention the interface name, like the class name, should be CamelCase. The library name should be lowercase._
+
 ### Creating an instance
 
 ```lua
