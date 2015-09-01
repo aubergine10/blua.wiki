@@ -1,22 +1,40 @@
 
+
+### Creating a class
+
 ```lua
-Object = require 'blua_class'.Object
+Point, point = Class 'Point'
 
-local MyClass, myclass = Object:extend( 'MyClass' )
+-- static methods
+function Point:new( x, y )
+  self.x = x or 0
+  self.y = y or 0
+end
 
-myclass.foo = 'bar'
-
-local myInst = MyClass()
-
-print( myInst.foo ) -- 'bar'
+-- instance methods
+function point:say()
+  print( self.x, self.y )
+end
 ```
 
-## Mixins
+### Creating an instance
 
 ```lua
-MyClass.implement( mixin )
+p = Point( 3, 5 )
 
-MyClass.implement{
+p.new -- nil (static methods not propagated to instance)
+
+p.say() -- 3  5
+```
+
+
+
+### Mixins
+
+```lua
+Point.implement( mixin )
+
+Point.implement{
   -- table contents used as mixin
 }
 ```
