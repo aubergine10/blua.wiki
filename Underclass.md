@@ -23,7 +23,7 @@ p = Point() -- calling the interface creates an instance
 print( p.isPoint() ) -- true
 ```
 
-Usually, you'll want to initialise new instances - just add an `initialise()` method to the interface:
+Usually, you'll want to initialise new instances - just add an `initialise()` method to your class interface:
 
 ```lua
 function Point:initialise( x, y )
@@ -32,8 +32,12 @@ function Point:initialise( x, y )
 end
 
 p = Point( 3, 5 )
+d = Point( 10, 20 )
 
 print(p.x, p.y) -- 3  5
+print(d.x, d.y) -- 10  20
+
+type(p.initialise) -- nil; interface methods don't propagate to instances
 ```
 
 
