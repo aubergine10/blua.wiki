@@ -91,12 +91,17 @@ Point, point = class 'Point'
 
 -- define teardown on class interface
 function Point:teardown( class )
-  -- self == instance
-  print( 'Goodbye '..tostring(self) ) -- Goodbye point 0x1db67a0
+  print( 'Goodbye '..tostring(self) ) -- self == instance
 end
 
 -- hook it to class library
 point.__gc = Point:teardown
+
+-- let's try it...
+
+p = Point() -- create instance
+
+p = nil -- Goodbye point 0x1db67a0
 ```
 
 _Note: This only works on Lua 5.2 and above. If you need this functionality on Lua 5.1, you'll need to use [a `newproxy()` hack](http://stackoverflow.com/a/27433104/5240636) to trigger the `__gc` metamethod._
