@@ -38,7 +38,7 @@ For reference, here is the code for the default `constructor()`:
 
 ```lua
 local function constructor( ... )
-  -- self == Class library
+  -- self == Class interface
   local instance = {}
   local datatable = { _id = tostring(instance):sub(8) }
   datatable.data, datatable.__index = datatable, datatable
