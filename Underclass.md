@@ -71,7 +71,7 @@ The inheritance structure of an instance is depicted in the diagram below:
 
 ![instance structure](./blua_class.png)
 
-The `Data` table is unique to the instance. This can be used to store instance-specific metadata, metaevent handlers, etc. It can also be used to route the inheritance chain through `State` tables. By redirecting its `__index` metamethod to either the `State` or `Class` table, it can be effectively bypassed, hiding it from normal key lookups.
+The `Data` table is unique to the instance. This can be used to store instance-specific metadata, metaevent handlers, etc. It can also be used to route the inheritance chain through `State` tables. By redirecting the `Data` table `__index` metamethod to either the `State` or `Class` table, it can be effectively bypassed, hiding its contents from normal key lookups.
 
 `State` tables allow temporary functionality overlays to be applied to the class instance. For example, the [`Array` class](https://github.com/aubergine10/blua/wiki/Array) can be made read-only by applying the imaginatively named `readonly` state table. This masks the mutator methods on the array class, preventing them from being used.
 
