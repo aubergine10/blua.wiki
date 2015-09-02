@@ -1,0 +1,42 @@
+> The `try..catch..finally` pseudo-statement is modelled after similar statements in other languages.
+
+_Installation instructions are at the bottom of this page. This feature is derived from [lua-error](https://github.com/dmccuskey/lua-error) which in turn was derived from a [gist](https://gist.github.com/cwarden/1207556)._
+
+## Syntax
+
+* The statement accepts up to three functions: `tryFn`, `catchFn` and `finallyFn`
+* The `tryFn` is mandatory
+* The `catchFn` is optional, and will only be called if `tryFn` errors
+ * The error from `tryFn` is passed as single parameter to `catchFn`
+* The `finallyFn` is optional, and if provided will be called last
+* The `return` values of the last function will be returned to the calling script
+
+```lua
+-- verbose syntax
+try {
+    function() -- tryFn
+    -- code to try
+    end,
+    catch {
+        function(err) -- catchFn; err = error returned by try block
+        -- handle error
+        end,
+    finally {
+        function() -- finallyFn
+        -- finalisation code
+        end
+    }
+}
+
+-- alternate syntax #1
+try {
+    function()
+    -- code to try
+    end,
+    catch( catchFn ),
+    finally( finallyFn )
+}
+
+-- alternate syntax #2
+try( tryFn, catchFn, finallyFn )
+```
