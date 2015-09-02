@@ -6,11 +6,11 @@ The inheritance structure of an instance is depicted in the diagram below:
 
 ![instance structure](./blua_class.png)
 
-The `Data` table is unique to the instance. This can be used to store instance-specific metadata, metaevent handlers, etc. It can also be used to route the inheritance chain through `State` tables. By redirecting the `Data` table `__index` metamethod to either the `State` or `Class` table, it can be effectively bypassed, hiding its contents from normal key lookups.
+The `data` table is unique to the instance. This can be used to store instance-specific metadata, metaevent handlers, etc. It can also be used to route the inheritance chain through `state` tables. By redirecting the `data` table `__index` metamethod to either the `state` or `class` table, it can be effectively bypassed, hiding its contents from normal key lookups.
 
-`State` tables allow temporary functionality overlays to be applied to the class instance. For example, the [`Array` class](https://github.com/aubergine10/blua/wiki/Array) can be made read-only by applying the imaginatively named `readonly` state table. This masks the mutator methods on the array class, preventing them from being used.
+`state` tables allow temporary functionality overlays to be applied to the class instance. For example, the [`Array` class](https://github.com/aubergine10/blua/wiki/Array) can be made read-only by applying the imaginatively named `readonly` state table. This masks the mutator methods on the array class, preventing them from being used.
 
-The `Class` table is your class library.
+The `class` table is your class library.
 
 ... TODO
 
@@ -55,7 +55,13 @@ end
 
 _Note: Removing `_id` means that the default `__tostring()` metamethod on the base Object class won't work. As such you'll need to add a custom `__tostring()` to your class library._
 
-Well, that escalated quickly. The new `constructor` completely removes the `Data` table from the inheritance chain, instantly saving 3 lines of code, a table heap allocation and three function calls. It also inlines the `setup()` function, removing another line of code and two function calls. It doesn't get much leaner than that!
+Well, that escalated quickly. The new `constructor` completely removes the `Data` table from the inheritance chain, instantly saving 3 lines of code, a table heap allocation and three function calls. It also inlines the `setup()` function, removing another line of code and two function calls.
+
+The resulting instances will look like this:
+
+![instance structure](./lean_class.png)
+
+It doesn't get much leaner than that!
 
 ### Singleton pattern
 
