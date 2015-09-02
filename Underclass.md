@@ -59,6 +59,24 @@ Point.implement{
 }
 ```
 
+### Instance structure
+
+
+
+### Bake
+
+If maximum performance is required, you can `bake()` your class library.
+
+```lua
+MyClass.bake()
+```
+
+But be warned: Like a cake, once you bake you can't turn back.
+
+Baking is a bit like flattening the class hierarchy, without actually flattening it. It scans the super-chain and adds any missing items to your class library. If a superclass item is subsequently updated, the changes will not propagate to your class library (because that item now exists in your class library, masking the superclass item of the same name).
+
+The super-chain remains intact, as does the metatable hierarchy. Any new items added on the super-chain will therefore be accessible, so long as there isn't an item on your class library with the same name. You can optionally do another `bake()` to seal in the new ingredients.
+
 ### Singleton pattern
 
 Configuring a class as a singleton is trivial - just cache the first instance and return it whenever a new instance is made:
@@ -81,17 +99,3 @@ two = OnlyOne()
 
 print( one == two ) -- true
 ```
-
-### Bake
-
-If maximum performance is required, you can `bake()` your class library.
-
-```lua
-MyClass.bake()
-```
-
-But be warned: Like a cake, once you bake you can't turn back.
-
-Baking is a bit like flattening the class hierarchy, without actually flattening it. It scans the super-chain and adds any missing items to your class library. If a superclass item is subsequently updated, the changes will not propagate to your class library (because that item now exists in your class library, masking the superclass item of the same name).
-
-The super-chain remains intact, as does the metatable hierarchy. Any new items added on the super-chain will therefore be accessible, so long as there isn't an item on your class library with the same name. You can optionally do another `bake()` to seal in the new ingredients.
