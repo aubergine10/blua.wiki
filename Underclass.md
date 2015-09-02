@@ -1,4 +1,4 @@
-> An OOP class library that's easy to use, fast and flexible. It provides support for custom constructors, setup and teardown, mixins, multi-level inheritance, states and more. 
+> An OOP class library that's easy to use, fast and flexible. It provides support for custom constructors, setup and teardown, mixins, multi-level inheritance, states... 
 
 _Installation instructions are at the bottom of this page. This library was inspired by [classic](https://github.com/rxi/classic), [30log](https://github.com/Yonaba/30log), [middleclass](https://github.com/kikito/middleclass) and [many others](http://lua-users.org/wiki/ObjectOrientedProgramming)._
 
