@@ -54,7 +54,10 @@ print(d.x, d.y) -- 10  20
 type(p.setup) -- nil; interface methods don't propagate to instances
 ```
 
-_Note: If required you can also implement a `teardown()` function with a few [extra steps](Underclass-(advanced).md)._
+_Note: If required you can also implement a `teardown()` function with a few [extra steps](Underclass-(advanced))._
+
+### Instance methods/properties
+
 
 ### Mixins
 
