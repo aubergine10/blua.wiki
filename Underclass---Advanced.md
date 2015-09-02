@@ -71,11 +71,12 @@ do
     if singleton then return singleton end -- use cache
     -- or construct, cache & return new instance...
     singleton = constructor(self, ...)
+    print 'There can be only one...'
     return singleton
   end
 end
 
-one = OnlyOne()
+one = OnlyOne() -- 'There can be only one...'
 
 two = OnlyOne()
 
