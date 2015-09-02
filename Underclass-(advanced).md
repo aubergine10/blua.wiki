@@ -1,3 +1,5 @@
+> In addition to the basic features listed in the [main tutorial](Underclass.md), there's a bunch of other neat stuff you can do with underclass...
+
 ## Instance structure
 
 Class functionality and inheritance is implemented by chaining metatables and, in some circumstances, redirecting the `__index` metamethods (on the `Data` table). This results in blisteringly fast performance as it avoids functional index gates.
