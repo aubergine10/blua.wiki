@@ -109,7 +109,7 @@ p = Point() -- create instance
 p = nil -- Goodbye point 0x1db67a0
 ```
 
-_Note: This only works on Lua 5.2 and above. If you need this functionality on Lua 5.1, you'll need to use [a `newproxy()` hack](http://stackoverflow.com/a/27433104/5240636) to trigger the `__gc` metamethod._
+_Note: This only works on Lua 5.2 and above. If you need this functionality on Lua 5.1, you'll need to use a [`newproxy()`](http://stackoverflow.com/a/27433104/5240636) hack to trigger the `__gc` metamethod._
 
 ### Proxy Interface
 
