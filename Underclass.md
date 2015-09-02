@@ -75,8 +75,10 @@ _Note the use of colon notation when defining the function (to give it a `self` 
 You can define event metamethods too, for example let's override `__tostring()`:
 
 ```lua
+print( p ) -- point 0x1db67a0
+
 function point:__tostring()
-   return self.say()
+   return self:say()
 end
 
 print( p ) -- '(3, 5)'
