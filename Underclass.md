@@ -65,11 +65,11 @@ Point.implement{
 
 ### Instance structure
 
+Class functionality and inheritance is implemented by chaining metatables and, in some circumstances, redirecting the `__index` metamethods (on the `Data` table). This results in blisteringly fast performance as it avoids functional index gates.
+
 The inheritance structure of an instance is depicted in the diagram below:
 
 ![instance structure](./blua_class.png)
-
-Class functionality and inheritance is implemented by chaining metatables and, in some circumstances, redirecting the `__index` metamethods (on the `Data` table). This results in blisteringly fast performance as it avoids functional index gates.
 
 The `Data` table is unique to the instance. This can be used to store instance-specific metadata, metaevent handlers, etc. It can also be used to route the inheritance chain through `State` tables. By redirecting its `__index` metamethod to either the `State` or `Class` table, it can be effectively bypassed, hiding it from normal key lookups.
 
