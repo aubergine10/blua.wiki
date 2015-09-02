@@ -19,7 +19,7 @@ The `Class` table is your class library.
 If maximum performance is required, you can `bake()` your class library.
 
 ```lua
-MyClass.bake()
+Point.bake()
 ```
 
 But be warned: Like a cake, once you bake you can't turn back. Mmmm, cake.
@@ -45,7 +45,7 @@ local function constructor( ... )
 end
 ```
 
-As an example, let's say you need maximum performance and decide to put the constructor on a diet to make it leaner...
+As an example, let's say you need even faster performance and decide to put the constructor on a diet to make it leaner...
 
 ```lua
 Point:constructor = function( x, y )
