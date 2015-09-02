@@ -65,7 +65,11 @@ Point.implement{
 
 ### Instance structure
 
+The inheritance structure of an instance is depicted in the diagram below:
+
 ![instance structure](./blua_class.png)
+
+The first thing you'll notice is a Data layer. This can be used to store instance-specific metadata, metaevent handlers, etc.
 
 ### Bake
 
@@ -75,7 +79,7 @@ If maximum performance is required, you can `bake()` your class library.
 MyClass.bake()
 ```
 
-But be warned: Like a cake, once you bake you can't turn back.
+But be warned: Like a cake, once you bake you can't turn back. Mmmm, cake.
 
 Baking is a bit like flattening the class hierarchy, without actually flattening it. It scans the super-chain and adds any missing items to your class library. If a superclass item is subsequently updated, the changes will not propagate to your class library (because that item now exists in your class library, masking the superclass item of the same name).
 
