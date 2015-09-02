@@ -32,9 +32,9 @@ The super-chain remains intact, as does the metatable hierarchy. Any _new_ items
 
 ### Custom constructors
 
-When a class is created, it comes with a default instance `constructor` that adheres to the design pattern employed by underclass. If desired, you can override the `constructor` and provide your own custom method.
+When a class is created, it comes with a default instance `constructor()` that adheres to the design pattern employed by underclass. If desired, you can override that default `constructor()`.
 
-For reference, here is the code for the default `constructor`:
+For reference, here is the code for the default `constructor()`:
 
 ```lua
 local function constructor( ... )
@@ -47,7 +47,7 @@ local function constructor( ... )
 end
 ```
 
-As an example, let's say you need even faster performance and decide to put the constructor on a diet to make it leaner...
+Now, let's say you need ultra-fast `constructor()` performance and decide to put the it on a diet to make it leaner...
 
 ```lua
 Point:constructor = function( x, y )
@@ -55,13 +55,13 @@ Point:constructor = function( x, y )
 end
 ```
 
-_Note: Removing `_id` means that the default `__tostring()` metamethod on the base Object class won't work. As such you'll need to add a custom `__tostring()` to your class library._
+_Note: Removing `_id` means that the default `__tostring()` metamethod on the base [Object](Object) class won't work. As such you'll need to add a custom `__tostring()` to your class library._
 
 The resulting instances will look like this:
 
 ![instance structure](./lean_class.png)
 
-Well, that escalated quickly. The new `constructor` completely removes the `Data` table from the inheritance chain, instantly saving 3 lines of code, a table heap allocation and three function calls. It also inlines the `setup()` function, removing another line of code and two function calls. It doesn't get much leaner than that!
+Well, that escalated quickly. The new `constructor()` completely removes the `data` table from the inheritance chain (which in turn means you can't use `state` tables), instantly saving 3 lines of code, a table heap allocation and three function calls. It also inlines the [`setup()`](Underclass#instance-setup) function, removing another line of code and two function calls. It doesn't get much leaner than that!
 
 ### Singleton pattern
 
