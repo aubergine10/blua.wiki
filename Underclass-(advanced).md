@@ -38,12 +38,13 @@ For reference, here is the code for the default `constructor()`:
 
 ```lua
 local function constructor( ... )
-    local instance = {}
-    local datatable = { _id = tostring(instance):sub(8) }
-    datatable.data, datatable.__index = datatable, datatable
-    setmetatable( datatable, self.class )
-    setmetatable( instance , datatable  )
-    return isFunction(self.setup) and self.setup(instance,...) or instance
+  -- self == Class library
+  local instance = {}
+  local datatable = { _id = tostring(instance):sub(8) }
+  datatable.data, datatable.__index = datatable, datatable
+  setmetatable( datatable, self.class )
+  setmetatable( instance , datatable  )
+  return isFunction(self.setup) and self.setup(instance,...) or instance
 end
 ```
 
@@ -51,7 +52,7 @@ Now, let's say you need ultra-fast `constructor()` performance and decide to put
 
 ```lua
 Point:constructor = function( x, y )
-   return setmetatable( {x=x, y=y}, self.class )
+  return setmetatable( {x=x, y=y}, self.class )
 end
 ```
 
@@ -123,7 +124,7 @@ By default, the interface to your class contains everything required to complete
 
 ```lua
 local PublicInterface = function( ... )
-    return MyClass( ... )
+  return MyClass( ... )
 end
 ```
 
