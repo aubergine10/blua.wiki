@@ -55,7 +55,7 @@ end
 
 _Note: Removing `_id` means that the default `__tostring()` metamethod on the base Object class won't work. As such you'll need to add a custom `__tostring()` to your class library._
 
-Well, that escalated quickly. The `constructor` now completely removes the `Data` table from the inheritance chain, instantly saving 3 lines of code, a table heap allocation and three function calls. It also inlines the `setup()` function, removing another line of code and two function calls. It doesn't get much leaner than that!
+Well, that escalated quickly. The new `constructor` completely removes the `Data` table from the inheritance chain, instantly saving 3 lines of code, a table heap allocation and three function calls. It also inlines the `setup()` function, removing another line of code and two function calls. It doesn't get much leaner than that!
 
 ### Singleton pattern
 
