@@ -81,7 +81,7 @@ function point:__tostring()
    return self:say()
 end
 
-print( p ) -- '(3, 5)'
+print( p ) -- '(5, 3)'
 ```
 
 _Note: Be careful when overriding the `__index()` metamethod, for more details see the [advanced tutorial](Underclass-(advanced))._
