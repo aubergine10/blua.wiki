@@ -28,7 +28,7 @@ try {
     }
 }
 
--- alternate syntax #1
+-- concise syntax
 try {
     function()
     -- code to try
@@ -37,6 +37,6 @@ try {
     finally( finallyFn )
 }
 
--- alternate syntax #2
+-- terse syntax
 try( tryFn, catchFn, finallyFn )
 ```
