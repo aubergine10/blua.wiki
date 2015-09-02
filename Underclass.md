@@ -70,7 +70,7 @@ p = Point( 5, 3 )
 p:say() -- '(5, 3)'
 ```
 
-_Note the use of colon notation when defining the function (to give it a `self` argument)  and calling the function (to pass in `self` parameter)._
+_Note the use of colon notation when defining the `say()` function (to give it a `self` argument)  and calling it (to pass in `self` parameter)._
 
 You can define event metamethods too, for example let's override `__tostring()`:
 
