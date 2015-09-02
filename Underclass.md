@@ -72,7 +72,7 @@ p:say() -- '(5, 3)'
 
 _Note the use of colon notation when defining the function (to give it a `self` argument)  and calling the function (to pass in `self` parameter)._
 
-You can define event metamethods too, for example if we want to override `__tostring()`:
+You can define event metamethods too, for example let's override `__tostring()`:
 
 ```lua
 function point:__tostring()
