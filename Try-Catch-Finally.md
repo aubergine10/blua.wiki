@@ -18,7 +18,7 @@ try {
     -- code to try
     end,
     catch {
-        function(err) -- catchFn; err = error returned by try block
+        function(msg) -- catchFn; msg = error message from tryFn
         -- handle error
         end,
     finally {
