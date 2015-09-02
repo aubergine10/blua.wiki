@@ -1,6 +1,6 @@
-> The `try..catch..finally` pseudo-statement is modelled after similar statements in other languages and facilitates improved error handling.
+> The `try..catch..finally` pseudo-statement is modelled after [similar statements](https://en.wikipedia.org/wiki/Exception_handling_syntax) in other languages and facilitates improved error handling.
 
-_Installation instructions are at the bottom of this page. This feature is derived from [lua-error](https://github.com/dmccuskey/lua-error) which in turn was derived from a [gist](https://gist.github.com/cwarden/1207556)._
+_Installation instructions are at the bottom of this page. This pseudo-statement is derived from [lua-error](https://github.com/dmccuskey/lua-error) which in turn was derived from a [gist](https://gist.github.com/cwarden/1207556)._
 
 ## Syntax
 
