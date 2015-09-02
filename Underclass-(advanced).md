@@ -89,9 +89,11 @@ two = OnlyOne()
 print( one == two ) -- true
 ```
 
+## Instance management
+
 ### Instance teardown
 
-Adding custom teardown handlers is trivial:
+In addition to custom instance [`setup()`](Underclass#instance-setup), you can also implement a `teardown()` which will be called when an instance is destroyed:
 
 ```lua
 Point, point = class 'Point'
@@ -112,6 +114,8 @@ p = nil -- Goodbye point 0x1db67a0
 ```
 
 _Note: This only works on Lua 5.2 and above. If you need this functionality on Lua 5.1, you'll need to use a [`newproxy()`](http://stackoverflow.com/a/27433104/5240636) hack to trigger the `__gc` metamethod._
+
+### Generics
 
 ### Proxy Interface
 
