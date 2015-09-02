@@ -112,12 +112,8 @@ _Note: This only works on Lua 5.2 and above. If you need this functionality on L
 By default, the interface to your class contains everything required to completely wreck your class if used incorrectly. Should you need to prevent other scripts from doing silly things, but still allow them to create instances, you can make a proxy constructor as follows:
 
 ```lua
-do
-    local self = MyClass
-
-    local PublicInterface = function( ... )
-        return MyClass( ... )
-    end
+local PublicInterface = function( ... )
+    return MyClass( ... )
 end
 ```
 
