@@ -21,6 +21,8 @@ _As a convention the interface name, like the class name, should be CamelCase. T
 p = Point() -- calling the interface creates an instance
 
 print( p.isPoint() ) -- true
+
+print( p ) -- point 0x1db67a0
 ```
 
 Usually, you'll want to initialise new instances - just add an `initialise()` method to your class interface:
