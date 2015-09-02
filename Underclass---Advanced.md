@@ -65,13 +65,14 @@ Configuring a class as a singleton is trivial - just cache the first instance an
 OnlyOne, onlyone = class 'OnlyOne'
 
 do
-    local constructor, singleton = OnlyOne.constructor
+  local constructor, singleton = OnlyOne.constructor
 
-    function OnlyOne:constructor(...)
-      if singleton then return singleton end -- use cache
-      singleton = constructor(self, ...) -- or construct & cache new instance
-      return singleton
-    end
+  function OnlyOne:constructor(...)
+    if singleton then return singleton end -- use cache
+    -- or construct, cache & return new instance...
+    singleton = constructor(self, ...)
+    return singleton
+  end
 end
 
 one = OnlyOne()
