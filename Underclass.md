@@ -34,10 +34,13 @@ print( p.isPoint() ) -- true
 print( p ) -- point 0x1db67a0
 ```
 
-Usually, you'll want to initialise new instances - just add an `initialise()` method to your class interface:
+### Instance setup
+
+Whenever an instance is created, underclass checks to see if there's a `setup()` method on the class interface. If found, it will be called with any parameters that were used on the class constructor.
 
 ```lua
-function Point:initialise( x, y )
+function Point:setup( x, y )
+  -- self == instance
   self.x = x or 0
   self.y = y or 0
 end
@@ -48,10 +51,10 @@ d = Point( 10, 20 )
 print(p.x, p.y) -- 3  5
 print(d.x, d.y) -- 10  20
 
-type(p.initialise) -- nil; interface methods don't propagate to instances
+type(p.setup) -- nil; interface methods don't propagate to instances
 ```
 
-
+_Note: If required you can also implement a `teardown()` function with a few [extra steps](Underclass-(advanced).md)._
 
 ### Mixins
 
