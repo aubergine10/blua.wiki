@@ -61,7 +61,7 @@ Point.implement{
 
 ### Instance structure
 
-
+![instance structure](./blua_class.png)
 
 ### Bake
 
