@@ -5,7 +5,7 @@ _Installation instructions are at the bottom of this page. This pseudo-statement
 ## Syntax
 
 * The statement accepts up to three functions: `tryFn`, `catchFn` and `finallyFn`
-* The `tryFn` is mandatory and is invoked via `pcall()`
+* The `tryFn` is mandatory and is run as a protected call
 * The `catchFn` is optional, and will only be called if `tryFn` errors
  * The error `msg` from `tryFn` is passed as single parameter to `catchFn`
 * The `finallyFn` is optional, and if provided will be called last
