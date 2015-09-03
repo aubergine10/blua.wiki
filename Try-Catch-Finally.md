@@ -16,6 +16,7 @@ _Installation instructions are at the bottom of this page. This pseudo-statement
 try {
   function() -- tryFn
   -- code to try
+    return true, 'it worked!' -- status, msg in finallyFn
   end,
 
   catch {
@@ -25,7 +26,7 @@ try {
   },
 
   finally {
-    function() -- finallyFn
+    function( status, msg ) -- finallyFn
     -- finalisation code
     end
   }
