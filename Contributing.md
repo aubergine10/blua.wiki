@@ -44,4 +44,4 @@ Please make separate branches for unrelated changes!
 
 ## Licensing
 
-Busted is MIT licensed. See details in the LICENSE file. This is a very permissive scheme, GPL-compatible but without many of the restrictions of GPL.
+Blua is MIT licensed. See details in the LICENSE file. This is a very permissive scheme, GPL-compatible but without many of the restrictions of GPL.
