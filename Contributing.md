@@ -4,7 +4,8 @@ Here's some examples of things you might want to make a pull request for:
 
 * New features
 * Bugfixes
-* Inefficient blocks of code
+* Optimisations
+* Lua 5.1 & 5.2 compatibility
 
 If you have a more deeply-rooted problem with how a library is built or some of the stylistic decisions made in the code, it's best to create an issue before putting the effort into a pull request. The same goes for new features - it is best to check the project's direction, existing pull requests, and currently open and closed issues first.
 
