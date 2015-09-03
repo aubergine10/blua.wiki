@@ -30,10 +30,8 @@ _As a convention the interface name, like the class name, should be CamelCase. T
 p = Point() -- calling the interface creates an instance
 
 print( p.isPoint() ) -- true
-
-print( p ) -- 'point 0x1db67a'
-
 print( p._id ) -- '0x1db67a0'
+print( p ) -- 'point 0x1db67a'
 ```
 
 The number `0x1db67a0` will be unique for each instance (it's actually the hash of the instance table like what you'd get from dong `print( {} )`).
