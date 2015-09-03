@@ -51,7 +51,7 @@ end
 Now, let's say you need ultra-fast `constructor()` performance and decide to put the it on a diet to make it leaner...
 
 ```lua
-Point:constructor = function( x, y )
+function Point:constructor( x, y )
   return setmetatable( {x=x, y=y}, self.class )
 end
 ```
