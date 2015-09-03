@@ -25,7 +25,7 @@ try {
   },
 
   finally {
-    function( status, msg ) -- finallyFn; status = nil or false if error
+    function() -- finallyFn
     -- finalisation code
     end
   }
