@@ -1,1 +1,1 @@
-You can do whatever you want with this. [MIT/X11 License](https://github.com/aubergine10/blua/blob/master/LICENSE)
+You can do whatever you want with this. [MIT/X11 License](https://github.com/aubergine10/blua/blob/master/LICENSE) | [Contributing](Contributing)
