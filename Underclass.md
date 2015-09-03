@@ -29,7 +29,8 @@ _As a convention the interface name, like the class name, should be CamelCase. T
 ```lua
 p = Point() -- calling the interface creates an instance
 
-print( p.isPoint() ) -- true
+print( p.isObject ) -- true
+print( p.isPoint ) -- true
 print( p._id ) -- '0x1db67a0'
 print( p ) -- 'point 0x1db67a'
 ```
@@ -63,24 +64,24 @@ _Note: If required you can also implement a `teardown()` function with a few [ex
 Defining instance methods and properties is trivial - just add them to the class library:
 
 ```lua
-function point:say()
+function point:display()
   print( ('(%i, %i)'):format( self.x, self.y ) )
 end
 
 p = Point( 5, 3 )
 
-p:say() -- '(5, 3)'
+p:display() -- '(5, 3)'
 ```
 
 _Note the use of colon notation when defining the `say()` function (to give it a `self` argument)  and calling it (to pass in `self` parameter)._
 
-You can define event metamethods too, for example let's override `__tostring()`:
+You can define event metamethods the same way, for example let's override `__tostring()`:
 
 ```lua
 print( p ) -- point 0x1db67a0
 
 function point:__tostring()
-   return self:say()
+   return self:display()
 end
 
 print( p ) -- '(5, 3)'
