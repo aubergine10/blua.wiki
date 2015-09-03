@@ -19,13 +19,13 @@ try {
   end,
 
   catch {
-    function(msg) -- catchFn; msg = error message from tryFn
+    function( msg ) -- catchFn; msg = error message from tryFn
     -- handle error
     end
   },
 
   finally {
-    function() -- finallyFn
+    function( status, msg ) -- finallyFn; status = nil or false if error
     -- finalisation code
     end
   }
