@@ -5,7 +5,7 @@ _Installation instructions are at the bottom of this page. This library was insp
 ### Creating a class
 
 ```lua
-class = require 'blua_underclass'
+class = require 'blua.underclass'
 
 Point, point = class 'Point'
 
@@ -18,7 +18,7 @@ When you create a class, two objects will be returned:
 * **Library** -- instance method/properties
 
 ```lua
-print( Point ) -- 'Point class'
+print( Point ) -- 'Point interface'
 print( point ) -- 'point library'
 ```
 
@@ -31,8 +31,12 @@ p = Point() -- calling the interface creates an instance
 
 print( p.isPoint() ) -- true
 
-print( p ) -- point 0x1db67a0
+print( p ) -- 'point 0x1db67a'
+
+print( p._id ) -- '0x1db67a0'
 ```
+
+The number `0x1db67a0` will be unique for each instance (it's actually the hash of the instance table like what you'd get from dong `print( {} )`).
 
 ### Instance setup
 
