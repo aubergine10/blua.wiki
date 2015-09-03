@@ -17,23 +17,27 @@ try {
     function() -- tryFn
     -- code to try
     end,
-    catch {
-        function(msg) -- catchFn; msg = error message from tryFn
-        -- handle error
-        end,
-    finally {
-        function() -- finallyFn
-        -- finalisation code
-        end
-    }
-}
+
+catch {
+    function(msg) -- catchFn; msg = error message from tryFn
+    -- handle error
+    end,
+
+finally {
+    function() -- finallyFn
+    -- finalisation code
+    end
+
+}}
 
 -- concise syntax
 try {
     function()
     -- code to try
     end,
+
     catch( catchFn ),
+
     finally( finallyFn )
 }
 
