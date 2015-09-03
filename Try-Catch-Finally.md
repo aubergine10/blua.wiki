@@ -14,21 +14,22 @@ _Installation instructions are at the bottom of this page. This pseudo-statement
 ```lua
 -- verbose syntax
 try {
-    function() -- tryFn
-    -- code to try
-    end,
+  function() -- tryFn
+  -- code to try
+  end,
 
-catch {
+  catch {
     function(msg) -- catchFn; msg = error message from tryFn
     -- handle error
-    end,
+    end
+  },
 
-finally {
+  finally {
     function() -- finallyFn
     -- finalisation code
     end
-
-}}
+  }
+}
 
 -- concise syntax
 try {
