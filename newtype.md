@@ -157,26 +157,26 @@ end
 Well, that escalated quickly. Let's see what we can do now...
 
 ```lua
+print( topoint() ) -- (1, 1)
+point.default.y = 3
+print( topoint() ) -- (1, 3)
+
 p = topoint(3, 5)
 print( p ) -- (3, 5)
 print( topoint( p ) ) -- (3, 5)
 
-print( topoint() ) -- (1, 1)
-
-point.default.y = 3
-print( topoint() ) -- (1, 3)
-
-print( topoint{ x = 2, y = 9 } ) -- (2, 9)
-print( topoint{ x = 'a', y = 'b' } ) -- nil
-print( topoint{ a = 2, b = 9 } ) -- nil
-
 t = {4, 5}
-print( topoint(t) -- (4, 5)
+print( topoint(t) ) -- (4, 5)
 
-foo, bar = {4, 5, 6}, {'a', 'b'}
-print( topoint(foo) ) -- nil
-print( topoint(bar) ) -- nil
+print( topoint{4, 5, 6} ) -- nil
+print( topoint{'a', 'b'} ) -- nil
 
-print( topoint(1, 'fish') ) -- nil
-print( topoint('fish') ) -- nil
+t1 = { x=2, y=9 }
+t2 = { a=2, b=9 }
+t3 = { x=p, y=t }
+
+print( t1, t2, t3 ) -- (2, 9)  nil  nil
+
+print( topoint( 1, 'fish' ) ) -- nil
+print( topoint( 'fish' ) ) -- nil
 ```
