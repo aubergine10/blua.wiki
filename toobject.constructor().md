@@ -1,20 +1,55 @@
 > The default constructor for all [`newtype`](newtype) objects of any type
 
-## Usage
+## Syntax
+
+```
+instance = coercer(...) -- new instance or `nil`
+```
+
+### Examples
 
 ```lua
-o = toobject() --> object:constructor()
+o1 = toobject() --> object:constructor()
+-- equivalent to:
+o2 = toobject.constructor(toobject)
 
+-- inherited by subtype coercers, eg: `topoint`...
 point, topoint = newtype 'point'
 
-p1 = topoint() --> object:constructor()
+p1 = topoint() --> object:constructor() --> topoint:setup(...)
 
-p2 = topoint(3,5) --> object:constructor(3,5)
+p2 = topoint(3,5) --> object:constructor(...) --> topoint:setup(...)
 -- equivalent to:
 p3 = topoint.constructor(topoint,3,5)
 -- also equivalent to:
 p4 = toobject.constructor(topoint,3,5)
 ```
+
+### Parameters
+
+* `coercer` (generic library function use only)
+
+ When using the `constructor` as a generic library function (eg. `o2`, `p2`, `p3`, `p4` in the examples above) use dot notation and supply a reference to the type coercer (eg. `topoint`) as the first parameter.
+
+* `...` (expression list)
+
+ Any other parameters passed to the constructor will be either routed to the `to<type>:setup(...)` method (if it exists), otherwise they will be ignored.
+
+### Returns
+
+Either a new object `instance` or `nil`; see [Description]() for more details.
+
+_Note: If `constructor()` is invoked from a different coercer (eg. `topoint()`) then the `instance` will be of that type instead (eg. inherit the `point` library)._
+
+## Description
+
+This is the default object constructor which is inherited by all other types that do not define (or inherit) an alternate constructor.
+
+* If a `setup()` method is found on the coercer which triggers `constructor()`, or any of the coercers' supertypes, that `setup()` method will be used to create and initialise values of the `instance`
+ * If the `setup()` method returns a falsey value (`nil` or `false`) construction will be aborted and the constructor will return `nil`
+* If no `setup()` method exists, an empty table `{}` will form the basis of the `instance`
+* The `instance` then receives an `_id` property which is the `instance` table hash in string format - this is used by `object.__tostring()`
+* Finally, the metatable of the `instance` is set to the type library associated with the coercer that invoked `constructor()` and the `instance` is returned to the calling script
 
 ## Overriding
 
