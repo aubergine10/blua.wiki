@@ -153,6 +153,6 @@ Three combinations are accepted for coercion, and in each case all four values m
 
 * `torect{ 1, 2, 3, 4 }`
 * `torect{ x = 1, y = 2, w = 3, h = 4 }`
-* `torect(1, 2, 3, 4)`
+* `torect( 1, 2, 3, 4 )`
 
 Anything else will be rejected. If things got much more complex, we'd end up only allowing a table of named references.
