@@ -2,9 +2,32 @@
 
 ## Syntax
 
+```lua
+-- standard call
+instance = toobject(...) -- new instance or `nil`
+
+-- inherited call
+instance = topoint(...)
+
+-- used as generic library function
+instance = topoint(coercer, ...)
 ```
-instance = coercer(...) -- new instance or `nil`
-```
+
+### Parameters
+
+* `coercer` (when used as generic library function)
+
+ When using `constructor()` as a generic library function (eg. `o2`, `p2`, `p3`, `p4` in the examples below) use dot notation and supply a reference to the type coercer (eg. `topoint`) as the first parameter.
+
+* `...` (expression list)
+
+ Any other parameters passed to the constructor will be either routed to the `to<type>:setup(...)` method (if it exists), otherwise they will be ignored.
+
+### Returns
+
+Either a new object `instance` or `nil`; see [Description]() for more details.
+
+_Note: If `constructor()` is invoked from a different coercer (eg. `topoint()`) then the `instance` will be of that type instead (eg. inherit the `point` library)._
 
 ### Examples
 
@@ -24,22 +47,6 @@ p3 = topoint.constructor(topoint,3,5)
 -- also equivalent to:
 p4 = toobject.constructor(topoint,3,5)
 ```
-
-### Parameters
-
-* `coercer` (generic library function use only)
-
- When using the `constructor` as a generic library function (eg. `o2`, `p2`, `p3`, `p4` in the examples above) use dot notation and supply a reference to the type coercer (eg. `topoint`) as the first parameter.
-
-* `...` (expression list)
-
- Any other parameters passed to the constructor will be either routed to the `to<type>:setup(...)` method (if it exists), otherwise they will be ignored.
-
-### Returns
-
-Either a new object `instance` or `nil`; see [Description]() for more details.
-
-_Note: If `constructor()` is invoked from a different coercer (eg. `topoint()`) then the `instance` will be of that type instead (eg. inherit the `point` library)._
 
 ## Description
 
