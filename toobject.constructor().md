@@ -34,6 +34,8 @@ _Note: If `constructor()` is invoked from a different coercer (eg. `topoint()`) 
 ```lua
 o1 = toobject() --> object:constructor()
 -- equivalent to:
+o2 = toobject:constructor()
+-- also equivalent to:
 o2 = toobject.constructor(toobject)
 
 -- inherited by subtype coercers, eg: `topoint`...
@@ -43,7 +45,7 @@ p1 = topoint() --> object:constructor() --> topoint:setup(...)
 
 p2 = topoint(3,5) --> object:constructor(...) --> topoint:setup(...)
 -- equivalent to:
-p3 = topoint.constructor(topoint,3,5)
+p3 = topoint:constructor(3,5)
 -- also equivalent to:
 p4 = toobject.constructor(topoint,3,5)
 ```
