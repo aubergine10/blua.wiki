@@ -65,11 +65,11 @@ We'll look at more advanced `setup()` examples later.
 Adding methods and properties to the library is trivial...
 
 ```lua
-function point:display() -- make sure you use : and not .
+function point:display() -- methods use : instead of .
   print( ('(%i, %i)'):format( self.x, self.y ) )
 end
 
-point.default = {x = 1, y = 1} -- we'll use this shortly...
+point.default = {x = 1, y = 1} -- properties use . instead of :
 ```
 
 Just like you can use functions in the [`string` library](http://lua-users.org/wiki/StringLibraryTutorial) on string objects, you can use the functions in your library on your objects...
