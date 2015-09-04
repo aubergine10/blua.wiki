@@ -77,9 +77,11 @@ Just like you can use functions in the [`string` library](http://lua-users.org/w
 ```lua
 p = topoint( 5, 3 )
 
-point.display(p) -- '(5, 3)'
-
+-- colon notation
 p:display() -- '(5, 3)'
+
+-- dot notation
+point.display(p) -- '(5, 3)'
 ```
 
 You can also define event metamethods, for example let's add `__tostring()`:
@@ -114,5 +116,49 @@ print( type(p) ) -- 'table 0x1db67a' (uh, wat?)
 print( type(p, true) ) -- 'point' (ahhh...)
 ```
 
-By default the new `type()` function returns the normal Lua type - this ensures compatibility with other libraries, and there's also scenarios where knowing the Lua type is vital...
+By default the new `type()` function returns the normal Lua type - this ensures compatibility with other libraries.
 
+### Subtypes and ineritance
+
+Let's make a new `rect` type that's a subtype of `point`:
+
+```lua
+rect, torect = newtype 'rect < point'
+
+r = torect()
+print( type(r, true) ) -- 'rect'
+```
+
+Objects of type `rect` will inherit the features of `point`...
+
+```
+print( r ) -- 'input:1: bad argument #1 to 'format' (number expected, got nil)'
+```
+
+Hmmm... We should probably `setup()` our `rect` first...
+
+```lua
+function torect:setup(x, y, w, h)
+  -- self == torect
+  local obj = topoint:setup( x, y ) -- setup `point` properties
+  obj.w, obj.h = w or 0, h or 0 -- add the `rect` properties
+  return obj
+end
+
+r = torect()
+print( r ) -- '(0, 0)'
+print( r.w, r.h ) -- 0  0
+```
+
+Nearly there. Our `rect` object inherited the `point:display()` method, but that doesn't know about the new `w` and `h` properties. Let's fix that by giving `rect` its own `display()` method...
+
+```lua
+function rect:display()
+  local wh = ('[%i x %i]'):format( self.w, self.h )
+  return point.display(self) .. wh
+end
+
+r = torect( 1, 2, 3, 4 )
+
+print( r ) -- '(1, 2)[3 x 4]'
+```
