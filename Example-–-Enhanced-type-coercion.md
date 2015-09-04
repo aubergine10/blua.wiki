@@ -142,8 +142,8 @@ function torect:setup(x, y, w, h)
     return { x = x, y = y, w = w, h = h }
   elseif th == 'number' then
     x, y = tonumber(x), tonumber(y)
-    w, h = tonumber(w), h -- already know `h` is number
-    if not x and y and w and h then return nil end
+    w    = tonumber(w) -- already know `h` is number
+    if not x and y and w then return nil end
     return { x = x, y = y, w = w, h = h }
   end
 end
