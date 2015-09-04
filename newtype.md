@@ -58,7 +58,7 @@ print( p.x, p.y ) -- 3  5
 print( q.x, q.y ) -- 10  20
 ```
 
-We'll look at more advanced `setup()` examples later.
+For a more extensive example see [coercion example](newtype (coercion example)).
 
 ### Extending the library
 
@@ -116,65 +116,3 @@ print( type(p, true) ) -- 'point' (ahhh...)
 
 By default the new `type()` function returns the normal Lua type - this ensures compatibility with other libraries, and there's also scenarios where knowing the Lua type is vital...
 
-### Improved setup
-
-> We'll look at more advanced `setup()` examples later.
-
-Now is later.
-
-```lua
-function topoint:setup( x, y )
-  local lx, tx, ty = type(x), type(x, true), type(y, true)
-
-  if tx == 'point' then
-    return x
-
-  elseif (tx == ty) and (lx == 'number' or lx == 'nil') then
-    return {
-      x = x or point.default.x, -- defaults we defined earlier
-      y = y or point.default.y
-    }
-
-  elseif lx == 'table' then
-
-    if #x == 2 then
-      x, y = tonumber(x[1]), tonumber(x[2])
-      if not x or not y then return nil end
-      return { x = x, y = y}
-
-    else if x.x and x.y then
-      x, y = tonumber(x.x), tonumber(x.y)
-      if not x or not y then return nil end
-      return { x = x, y = y}
-
-    end
-
-  end
-
-end
-```
-
-Well, that escalated quickly. Let's see what we can do now...
-
-```lua
-print( topoint() ) -- (1, 1)
-point.default.y = 3
-print( topoint() ) -- (1, 3)
-
-p = topoint(3, 5)
-print( p ) -- (3, 5)
-print( topoint( p ) ) -- (3, 5)
-
-print( topoint{4, 5} ) -- (4, 5)
-print( topoint{4, 5, 6} ) -- nil
-print( topoint{'a', 'b'} ) -- nil
-
-t1 = { x=2, y=9 }
-t2 = { a=2, b=9 }
-t3 = { x=p, y=t }
-
-print( t1, t2, t3 ) -- (2, 9)  nil  nil
-
-print( topoint( 1, 'fish' ) ) -- nil
-print( topoint( 'fish' ) ) -- nil
-```
