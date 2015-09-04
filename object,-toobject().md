@@ -6,7 +6,7 @@ By default the `object` library provides the following functionality:
 
 ### Methods
 
-* `object:is()`
+* [`object:is()`](newtype#introspection)
 
 ### Meta events
 
