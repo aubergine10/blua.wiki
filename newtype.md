@@ -49,11 +49,13 @@ end
 Now you can do stuff like this...
 
 ```lua
+d = topoint()
 p = topoint( 3, 5 )
-d = topoint( 10, 20 )
+q = topoint( 10, 20 )
 
+print( d.x, d.y ) -- 0  0
 print( p.x, p.y ) -- 3  5
-print( d.x, d.y ) -- 10  20
+print( q.x, q.y ) -- 10  20
 ```
 
 We'll look at more advanced `setup()` examples later.
@@ -66,6 +68,8 @@ Adding methods and properties to the library is trivial...
 function point:display() -- make sure you use : and not .
   print( ('(%i, %i)'):format( self.x, self.y ) )
 end
+
+point.default = {x = 1, y = 1} -- we'll use this shortly...
 ```
 
 Just like you can use functions in the [`string` library](http://lua-users.org/wiki/StringLibraryTutorial) on string objects, you can use the functions in your library on your objects...
@@ -127,8 +131,8 @@ function topoint:setup( x, y )
 
   elseif (tx == ty) and (ty == 'number' or ty == 'nil') then
     return {
-      x = x or 0,
-      y = y or 0
+      x = x or point.default.x, -- defaults we defined earlier
+      y = y or point.default.y
     }
 
   elseif type(x)=='table' and #x == 2 then
@@ -143,7 +147,10 @@ end
 Well, that escalated quickly. Let's see what we can do now...
 
 ```lua
-print( topoint() ) -- (0, 0)
+print( topoint() ) -- (1, 1)
+
+point.default.y = 3
+print( topoint() ) -- (1, 3)
 
 p = topoint(3, 5)
 print( p ) -- (3, 5)
