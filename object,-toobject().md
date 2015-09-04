@@ -6,11 +6,12 @@ By default the `object` library provides the following functionality:
 
 ### Methods
 
-* [`object:is()`](newtype#introspection)
+* [`object:has()`]() -- check if an object has a table
+* [`object:is()`](newtype#introspection) -- check type of an object
 
 ### Meta events
 
-* `object.__tostring()`
+* [`object.__tostring()`]() -- eg. tostring(mypointob) --> 'point 0x1db67a' 
 
 ## toobject()
 
@@ -18,23 +19,5 @@ Coerces something in to an `object` type - not sure why you would ever want to d
 
 Similar to the `object` library, `toobject()` is the base for all other `newclass` coercers. Anything you add, change or remove will be reflected in those coercers.
 
-In particular the default object `constructor` can be found at `toobject.constructor` - for reference it's code is:
-
-```lua
-function toobject:constructor( ... )
-  local instance
-  
-  if self.setup then -- self == to<myclass>
-    instance = self.setup( ... )
-    if not instance then return nil end
-  else
-    instance = {}
-  end
-
-  instance._id = tostring( instance ):sub( 8 )
-
-  return setmetatable( instance, self.type )
-end
-```
-
-You can override `object:constructor()` with your own method and the changes will be applied to all other coercers, but it's better to update subtype coercers to limit the potential side-effects.
+* [`toobject:bake()`]() -- bake supertype features in to your type (use with care!)
+* [`toobject:constructor()`](toobject.constructor) -- default constructor method for all types
