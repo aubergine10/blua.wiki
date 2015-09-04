@@ -159,8 +159,9 @@ Now let's update the `display()` method:
 
 ```lua
 function rect:display()
-  local size = ('[%i x %i]'):format( self.w, self.h )
-  return point.display(self) .. size
+  local pos  = point.display(self) -- (x, y)
+  local size = ('[%i x %i]'):format( self.w, self.h ) -- [w x h]
+  return pos .. size
 end
 
 print( r ) -- '(0, 0)[0 x 0]'
