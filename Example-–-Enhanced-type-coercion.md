@@ -22,22 +22,22 @@ function topoint:setup( x, y )
 
   elseif (tx == ty) and (lx == 'number' or lx == 'nil') then
     return {
-      x = x or point.default.x, -- defaults we defined earlier
-      y = y or point.default.y
+      x = tonumber(x) or point.default.x, -- defaults we defined earlier
+      y = tonumber(y) or point.default.y
     }
 
   elseif lx == 'table' then
 
     if #x == 2 then
-      x, y = tonumber(x[1]), tonumber(x[2])
-      if not x or not y then return nil end
-      return { x = x, y = y}
-
+      x, y = x[1], x[2]
     else if x.x and x.y then
-      x, y = tonumber(x.x), tonumber(x.y)
-      if not x or not y then return nil end
+      x, y = x.x, x.y
+    end
+    x, y = tonumber(x), tonumber(y)
+    if not x or not y then
+      return nil
+    else
       return { x = x, y = y}
-
     end
 
   end
