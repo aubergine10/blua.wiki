@@ -12,6 +12,8 @@ p1 = topoint() --> object:constructor()
 p2 = topoint(3,5) --> object:constructor(3,5)
 -- equivalent to:
 p3 = topoint.constructor(topoint,3,5)
+-- also equivalent to:
+p4 = toobject.constructor(topoint,3,5)
 ```
 
 ## Overriding
