@@ -19,7 +19,7 @@ instance = toobject.constructor(coercer, ...)
 
  The coercer associated with the type of object you wish to create, eg. `topoint` or `toarray`
 
-* `...` (expression list)
+* `...`
 
  Any other parameters will be either routed to the `coercer:setup(...)` method (or supertype method of same name, if it exists), otherwise they will be ignored.
 
