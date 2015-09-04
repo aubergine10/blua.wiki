@@ -129,14 +129,14 @@ r = torect()
 print( type(r, true) ) -- 'rect'
 ```
 
-The new `rect` type will inherit the features of the `point` type...
+Our `rect` inherits the features of `point` (and `torect` inherits features of `topoint`)...
 
 ```lua
 print( r ) -- (0, 0)
 print( r.w, r.h ) -- nil  nill
 ```
 
-But because we've added new `w` and `h` properties that `point` doesn't know about, we'll have to override some of those features.
+...but because we've added new `w` and `h` properties that `point` doesn't know about, we'll have to override some of those features.
 
 Let's start with the coercer's `setup()` method:
 
