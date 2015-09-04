@@ -25,7 +25,7 @@ print( topoint ) -- 'point coercer'
 ```lua
 p = topoint() -- returns a new empty point object
 
-print( p.ispoint ) -- true
+print( p.is( point ) ) -- true
 print( p ) -- 'point 0x1db67a'
 
 print( type(p) ) -- 'table 0x1db67a' (we'll fix this shortly...)
