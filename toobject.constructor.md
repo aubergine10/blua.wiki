@@ -2,7 +2,7 @@
 
 ## Usage
 
-```
+```lua
 o = toobject() --> object:constructor()
 
 point, topoint = newtype 'point'
@@ -22,7 +22,7 @@ You can override `object:constructor()` with your own method and the changes wil
 
 For example, if you are constructing lots of `point` objects, you might decide to give `topoint()` it's own, faster `constructor()`...
 
-```
+```lua
 function topoint:constructor( x, y )
   local o = {
     x = x or 0,
