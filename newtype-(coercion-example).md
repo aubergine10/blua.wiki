@@ -45,8 +45,6 @@ function topoint:setup( x, y )
 end
 ```
 
-Well, that escalated quickly. Let's see what we can do now...
-
 ### Test it...
 
 ```lua
