@@ -25,7 +25,7 @@ instance = topoint(coercer, ...)
 
 ### Returns
 
-Either a new object `instance` or `nil`; see [Description]() for more details.
+Either a new object `instance` or `nil`; see [Description](toobject.constructor()#description) for verbose details.
 
 _Note: If `constructor()` is invoked from a different coercer (eg. `topoint()`) then the `instance` will be of that type instead (eg. inherit the `point` library)._
 
