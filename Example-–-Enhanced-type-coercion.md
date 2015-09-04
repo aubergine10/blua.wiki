@@ -33,7 +33,9 @@ function topoint:setup( x, y )
     else if x.x and x.y then
       x, y = x.x, x.y
     end
+
     x, y = tonumber(x), tonumber(y)
+
     if not x or not y then
       return nil
     else
