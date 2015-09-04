@@ -42,7 +42,7 @@ For reference, here is the default constructor:
 function toobject:constructor( ... )
   local instance
   
-  if self.setup then -- self == to<myclass>
+  if self.setup then -- self == to<mytype>
     instance = self:setup( ... )
     if not instance then return nil end
   else
