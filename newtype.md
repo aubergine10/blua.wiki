@@ -58,7 +58,7 @@ print( p.x, p.y ) -- 3  5
 print( q.x, q.y ) -- 10  20
 ```
 
-For a more extensive example see [coercion example](Example:-Enhanced-type-coercion).
+For a more extensive example see [coercion example](Example – Enhanced-type-coercion).
 
 ### Extending the library
 
