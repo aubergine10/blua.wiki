@@ -16,7 +16,7 @@ By default the `object` library provides the following functionality:
 
 Coerces something in to an `object` type - not sure why you would ever want to do this, as objects are pretty much useless.
 
-Similar to the `object` library, `toobject()` provides the base functionality from which all other coercers inherit.
+Similar to the `object` library, `toobject()` is the base for all other `newclass` coercers. Anything you add, change or remove will be reflected in those coercers.
 
 In particular the default object `constructor` can be found at `toobject.constructor` - for reference it's code is:
 
