@@ -186,6 +186,9 @@ The `is` method is quite flexible. For example, if we treat it as a property we 
 
 ```lua
 if something.is then -- `something` almost certainly a `newtype`
+
+-- 100% certain...
+if something.is and something.is.newtype then -- definitely a `newtype`
 ```
 
 When calling it as a method there are three different syntaxes, the first of which simply returns the `newtype` of the object...
