@@ -165,9 +165,7 @@ p = topoint(3, 5)
 print( p ) -- (3, 5)
 print( topoint( p ) ) -- (3, 5)
 
-t = {4, 5}
-print( topoint(t) ) -- (4, 5)
-
+print( topoint{4, 5} ) -- (4, 5)
 print( topoint{4, 5, 6} ) -- nil
 print( topoint{'a', 'b'} ) -- nil
 
