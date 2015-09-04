@@ -234,7 +234,7 @@ print( r:is'point' ) -- false
 print( r:is'rect' ) -- true
 ```
 
-The third syntax does check inheritance, simply pass in a reference the type library:
+The third syntax does check inheritance, simply pass in a reference to the type library:
 
 ```lua
 print( p:is(point) ) -- true
