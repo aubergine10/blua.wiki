@@ -122,7 +122,7 @@ Hmmm. How do we handle that? There are numerous options...
  * { x = 1, y = 2, w = 3, h = 4 } -- removes ambiguity, might be a winner?
 * Deal with setting `x` and `y` directly within `rect:setup()`? -- changes to `point:setup()` won't be reflected (maybe a good thing?)
 
-This is one of the downsides to having flexible coercers; the more parameter combinations and subtypes you create, the more complex the coercion becomes.
+This is one of the downsides to having flexible coercers; the combinations of parameter choices and subtypes you have, the more complex things become. Which is just a cumbersome way of saying the more complex something is, the more complex it is. -- _Thanks [Captain Obvious](http://www.urbandictionary.com/define.php?term=Captain+Obvious)!_
 
 Here's what I'd go with:
 
