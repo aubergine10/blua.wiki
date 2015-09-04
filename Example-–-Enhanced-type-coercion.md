@@ -134,7 +134,7 @@ function torect:setup(x, y, w, h)
 
   if tx == 'table' then
     if #x == 4 then
-      x, y, w, h = x[1], x[2], x[3], x[4]
+      x, y, w, h = x[1], x[2], x[3], x[4] -- faster than table.unpack(x)?
     else
       x, y, w, h = x.x , x.y , x.w , x.h
     end
