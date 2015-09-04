@@ -56,6 +56,8 @@ p4 = toobject.constructor(topoint,3,5)
 
 In the common use case, the `toobject:constructor()` method is not called directly; usually the `coercer` is called directly, eg. `toobject()` or `topoint()` - this is merely syntactic sugar for `coercer:constructor()`. The inheritance chain will be searched until a `constructor()` method is found (usually at the end of the chain, eg. `toobject:constructor()`) at which point the method will be called.
 
+The construction process is as follows (TL;DR [source code](toobject.constructor()#default-constructor)):
+
 The `constructor()` then checks the inheritance chain of `coercer` to see it it has a `setup()` method. If found, the `setup()` method is called. Any parameters sent to the `constructor(...)` are passed through to `setup(...)`.
 
 * The `setup()` method is then responsible for creating an empty table (the basis of the `instance`), initialising its contents if applicable, and then returning that table to the calling `constructor()`.
@@ -91,6 +93,8 @@ end
 ```
 
 _Note: By inlining `topoint:setup()` in `topoint:constructor()` we've prevented any subtypes from leveraging `topoint:setup()` in their own `setup()` or `constructor()` methods (which might [prove beneficial](Example-–-Enhanced-type-coercion#but-wait))._
+
+### Default constructor
 
 For reference, here is the default constructor:
 
