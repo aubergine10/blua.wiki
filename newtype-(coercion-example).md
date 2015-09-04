@@ -60,9 +60,9 @@ print( topoint{4, 5} ) -- (4, 5)
 print( topoint{4, 5, 6} ) -- nil
 print( topoint{'a', 'b'} ) -- nil
 
-t1 = { x=2, y=9 }
-t2 = { a=2, b=9 }
-t3 = { x=p, y=t }
+t1 = { x = 2, y = 9 }
+t2 = { a = 2, b = 9 }
+t3 = { x = p, y = t }
 
 print( t1, t2, t3 ) -- (2, 9)  nil  nil
 
