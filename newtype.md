@@ -131,9 +131,13 @@ r = torect()
 print( type(r, true) ) -- 'rect'
 ```
 
-> You can add hyphens after the arrow if desired (purely aesthetic), for example:
-> ```lua
+If desired, you can optionally add hyphens after the arrow (purely aesthetic)...
+
+```lua
 rect, torect = newtype 'rect <-- point'
+
+-- does exactly same as:
+rect, torect = newtype 'rect < point'
 ```
 
 Our `rect` inherits the features of `point` (and `torect` inherits features of `topoint`)...
