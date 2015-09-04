@@ -136,18 +136,18 @@ function torect:setup(x, y, w, h)
     if #x == 4 then
       x, y, w, h = x[1], x[2], x[3], x[4]
     else
-      x, y, w, h = x.x, x.y, x.w, x.h
+      x, y, w, h = x.x , x.y , x.w , x.h
     end
-    x, y = tonumber(x), tonumber(y)
-    w, h = tonumber(w), tonumber(h)
-    if not x and y and w and h then return nil end
-    return { x = x, y = y, w = w, h = h }
-  elseif th == 'number' then
-    -- already know `h` is number (Captain Obvious strikes again!)
-    x, y, w = tonumber(x), tonumber(y), tonumber(w)
-    if not x and y and w then return nil end
-    return { x = x, y = y, w = w, h = h }
+  else if th ~= 'number' then
+    return nil
   end
+
+  x, y = tonumber(x), tonumber(y)
+  w, h = tonumber(w), tonumber(h)
+
+  if not x and y and w and h then return nil end
+
+  return { x = x, y = y, w = w, h = h }
 end
 ```
 
