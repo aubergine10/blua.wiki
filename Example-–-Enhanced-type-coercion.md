@@ -69,3 +69,37 @@ print( t1, t2, t3 ) -- (2, 9)  nil  nil
 print( topoint( 1, 'fish' ) ) -- nil
 print( topoint( 'fish' ) ) -- nil
 ```
+
+### But, wait...
+
+Didn't we also create a [`rect` subclass](newtype#subtypes-and-inheritance) in the main tutorial?
+
+Let's do some testing...
+
+```lua
+r = torect( 1, 2, 3, 4 )
+print( r ) -- '(1, 2)[3 x 4]'
+
+p = topoint( r )
+print( p ) -- '(1, 2)'
+```
+
+The `topoint:setup()` saw that `r` is a `table` and that it had `x` and `y` properties so it was able to coerce it to a `point`.
+
+What happens if there's something wrong with the `x` or `y` properties when defining a `rect`?
+
+```lua
+r = torect( a, 2, 3, 4 ) -- `a` is undefined == `nil`
+-- error: input:3: attempt to index a nil value (local 'obj')
+```
+
+So what happened there? Well, `point:setup()` couldn't coerce the `x` and `y` parameters so returned `nil` to `rect:setup()` ...which promptly tried to set `w` and `h` properties on it. We'll need to update `rect:setup()` to handle that scenario:
+
+```lua
+function torect:setup(x, y, w, h)
+  local obj = topoint:setup( x, y )
+  if not obj then return nil end --> bail out if `topoint:setup()` failed
+  obj.w, obj.h = w or 0, h or 0
+  return obj
+end
+```
