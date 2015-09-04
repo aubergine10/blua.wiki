@@ -41,9 +41,9 @@ o2 = toobject.constructor(toobject)
 -- inherited by subtype coercers, eg: `topoint`...
 point, topoint = newtype 'point'
 
-p1 = topoint() --> object:constructor() --> topoint:setup(...)
+p1 = topoint() --> object.constructor(topoint) --> topoint:setup()
 
-p2 = topoint(3,5) --> object:constructor(...) --> topoint:setup(...)
+p2 = topoint(3,5)
 -- equivalent to:
 p3 = topoint:constructor(3,5)
 -- also equivalent to:
