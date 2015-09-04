@@ -131,8 +131,8 @@ print( type(r, true) ) -- 'rect'
 
 Objects of type `rect` will inherit the features of `point`...
 
-```
-print( r ) -- 'input:1: bad argument #1 to 'format' (number expected, got nil)'
+```lua
+print(r) -- 'input:1: bad arg #1 to 'format' (number expected, got nil)'
 ```
 
 Hmmm... We should probably `setup()` our `rect` first...
