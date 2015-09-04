@@ -58,11 +58,11 @@ In the common use case, the `toobject:constructor()` method is not called direct
 
 The `constructor()` then checks the inheritance chain of `coercer` to see it it has a `setup()` method. If found, the `setup()` method is called. Any parameters sent to the `constructor(...)` are passed through to `setup(...)`.
 
- The `setup()` method is then responsible for creating an empty table (the basis of the `instance`), initialising its contents if applicable, and then returning that table to the calling `constructor()`.
+* The `setup()` method is then responsible for creating an empty table (the basis of the `instance`), initialising its contents if applicable, and then returning that table to the calling `constructor()`.
 
- If `setup()` returns a falsey value (`nil` or `false`) the `constructor()` will terminate and return `nil` to the calling script. 
+* If `setup()` returns a falsey value (`nil` or `false`) the `constructor()` will terminate and return `nil` to the calling script. 
 
- If no `setup()` method was found, the `constructor()` will create its own empty table to use as the basis of the `instance`.
+* If no `setup()` method was found, the `constructor()` will create its own empty table to use as the basis of the `instance`.
 
 The `constructor()` will then add an `_id` property to the `instance`. The value of `_id` is set to a string representing the internal hash of the `instance` table. This is used by the default `__tostring()` event handler found in the `object` library (`object.__tostring()`).
 
