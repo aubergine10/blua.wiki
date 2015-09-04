@@ -132,12 +132,12 @@ function torect:setup(x, y, w, h)
 
   if tx == 'table' then
     if #x == 4 then
-      x, y = tonumber(x[1]), tonumber(x[2])
-      w, h = tonumber(x[3]), tonumber(x[4])
+      x, y, w, h = x[1], x[2], x[3], x[4]
     else
-      x, y = tonumber(x.x), tonumber(x.y)
-      w, h = tonumber(x.w), tonumber(x.h)
+      x, y, w, h = x.x, x.y, x.w, x.h
     end
+    x, y = tonumber(x), tonumber(y)
+    w, h = tonumber(w), tonumber(h)
     if not x and y and w and h then return nil end
     return { x = x, y = y, w = w, h = h }
   elseif th == 'number' then
