@@ -56,7 +56,7 @@ p4 = toobject.constructor(topoint,3,5)
 
 In the common use case, the `toobject:constructor()` method is not called directly; usually the `coercer` is called directly, eg. `toobject()` or `topoint()` - this is merely syntactic sugar for `coercer:constructor()`. The inheritance chain will be searched until a `constructor()` method is found (usually at the end of the chain, eg. `toobject:constructor()`) at which point the method will be called.
 
-The construction process is as follows (TL;DR [source code](toobject.constructor()#default-constructor)):
+The construction process is as follows (tl;dr [source code](toobject.constructor()#default-constructor)):
 
 The `constructor()` then checks the inheritance chain of `coercer` to see it it has a `setup()` method. If found, the `setup()` method is called. Any parameters sent to the `constructor(...)` are passed through to `setup(...)`.
 
