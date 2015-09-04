@@ -118,7 +118,7 @@ print( type(p, true) ) -- 'point' (ahhh...)
 
 By default the new `type()` function returns the normal Lua type - this ensures compatibility with other libraries.
 
-### Subtypes and ineritance
+### Subtypes and inheritance
 
 Let's make a new `rect` type that's a subtype of `point`:
 
