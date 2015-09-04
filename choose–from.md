@@ -366,10 +366,12 @@ end
 
 (Lua Rock not yet published.)
 
-Download blua_choose.lua, and its dependency blua_utils.lua, and place in your project path. Then include in your project as follows:
+Manual installation:
+
+> Download `blua/choose.lua`, and its dependency `blua/utils.lua`, and place in your project path. Then include in your project as follows:
 
 ```lua
-local choose = require 'blua_choose'
+local choose = require 'blua.choose'
 
 choose "hello" {
     [ "hello" ] = function(choice) print(choice.."world") end ;
