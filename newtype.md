@@ -25,7 +25,7 @@ print( topoint ) -- 'point coercer'
 ```lua
 p = topoint() -- returns a new empty point object
 
-print( p.is( point ) ) -- true
+print( p:is'point' ) -- true
 print( p ) -- 'point 0x1db67a'
 
 print( type(p) ) -- 'table 0x1db67a' (we'll fix this shortly...)
@@ -169,3 +169,29 @@ print( r ) -- '(0, 0)[0 x 0]'
 r = torect( 1, 2, 3, 4 )
 print( r ) -- '(1, 2)[3 x 4]'
 ```
+
+### Introspection
+
+We've already seen a couple of ways to do introspection...
+
+```lua
+p = topoint()
+r = torect()
+
+print( p:is'point' ) -- true
+print( type( r, true ) ) -- 'rect'
+```
+
+The `is` method is quite flexible. For example, if we treat it as a property we can quickly check if `something` is likely to be a `newtype`-based object:
+
+```lua
+if something.is then -- `something` almost certainly a `newtype`
+```
+
+When calling it as a method there are three different syntaxes, the first of which simply returns the `newtype` of the object...
+
+```lua
+print( p.is() ) -- 'point'
+```
+
+The second, which we've already seen, checks to see 
