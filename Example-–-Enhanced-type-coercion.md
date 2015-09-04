@@ -6,10 +6,10 @@ We'll enhance the [`point` type](newtype#creating-a-type) we were using on the m
 
 What sort of things would represent coercible point values?
 
-* topoint() -- maybe use [the defaults we defined](newtype#extending-the-library) in the `point` library?
-* topoint( 1, 2 )
-* topoint{ 3, 4 }
-* topoint{ x = 5, y = 6 }
+* `topoint()` -- maybe use [the defaults we defined](newtype#extending-the-library) in the `point` library?
+* `topoint( 1, 2 )`
+* `topoint{ 3, 4 }`
+* `topoint{ x = 5, y = 6 }`
 
 ### Code it...
 
