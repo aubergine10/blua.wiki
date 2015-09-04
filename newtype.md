@@ -100,13 +100,13 @@ If you want to add an `__index()` metamethod, theres some [extra stuff]() you ne
 
 Remember this?
 
-```
+```lua
 print( type(p) ) -- 'table 0x1db67a' (we'll fix this shortly...)
 ```
 
 Let's fix that...
 
-```
+```lua
 _G.type = newtype.type
 
 print( type(p) ) -- 'table 0x1db67a' (uh, wat?)
