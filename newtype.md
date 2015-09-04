@@ -126,10 +126,10 @@ Now is later.
 function topoint:setup( x, y )
   local lx, tx, ty = type(x), type(x, true), type(y, true)
 
-  if tx=='point' then
+  if tx == 'point' then
     return x
 
-  elseif (tx == ty) and (ty == 'number' or ty == 'nil') then
+  elseif (tx == ty) and (lx == 'number' or lx == 'nil') then
     return {
       x = x or point.default.x, -- defaults we defined earlier
       y = y or point.default.y
@@ -150,6 +150,7 @@ function topoint:setup( x, y )
     end
 
   end
+
 end
 ```
 
