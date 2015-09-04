@@ -191,7 +191,34 @@ if something.is then -- `something` almost certainly a `newtype`
 When calling it as a method there are three different syntaxes, the first of which simply returns the `newtype` of the object...
 
 ```lua
-print( p.is() ) -- 'point'
+print( p:is() ) -- 'point'
+
+-- equivalent to:
+print( type( p, true ) ) -- 'point'
 ```
 
-The second, which we've already seen, checks to see 
+The second syntax, which we've already seen, does an equality check between the specified type and the actual type:
+
+```lua
+print( p:is'point' ) -- true
+
+-- equivalent to:
+print( type( p, true ) == 'point' ) -- true
+```
+
+Note that this syntax doesn't check inheritance:
+
+```lua
+print( r:is'point' ) -- false
+print( r:is'rect' ) -- true
+```
+
+The third syntax does check inheritance, simply pass in a reference the type library:
+
+```lua
+print( p:is(point) ) -- true
+print( p:is(rect ) ) -- false
+
+print( r:is(point) ) -- true
+print( r:is(rect ) ) -- true
+```
