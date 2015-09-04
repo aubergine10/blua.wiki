@@ -129,13 +129,16 @@ r = torect()
 print( type(r, true) ) -- 'rect'
 ```
 
-Objects of type `rect` will inherit the features of `point`...
+The new `rect` type will inherit the features of the `point` type...
 
 ```lua
-print(r) -- 'input:1: bad arg #1 to 'format' (number expected, got nil)'
+print( r ) -- (0, 0)
+print( r.w, r.h ) -- nil  nill
 ```
 
-Hmmm... We should probably `setup()` our `rect` first...
+But because we've added new `w` and `h` properties that `point` doesn't know about, we'll have to override some of those features.
+
+Let's start with the coercer's `setup()` method:
 
 ```lua
 function torect:setup(x, y, w, h)
@@ -150,15 +153,18 @@ print( r ) -- '(0, 0)'
 print( r.w, r.h ) -- 0  0
 ```
 
-Nearly there. Our `rect` object inherited the `point:display()` method, but that doesn't know about the new `w` and `h` properties. Let's fix that by giving `rect` its own `display()` method...
+When a method is overridden, it prevents the supertype method of the same name being called, hence adding `topoint:setup( x, y )` to `rect:setup()`.
+
+Now let's update the `display()` method:
 
 ```lua
 function rect:display()
-  local wh = ('[%i x %i]'):format( self.w, self.h )
-  return point.display(self) .. wh
+  local size = ('[%i x %i]'):format( self.w, self.h )
+  return point.display(self) .. size
 end
 
-r = torect( 1, 2, 3, 4 )
+print( r ) -- '(0, 0)[0 x 0]'
 
+r = torect( 1, 2, 3, 4 )
 print( r ) -- '(1, 2)[3 x 4]'
 ```
