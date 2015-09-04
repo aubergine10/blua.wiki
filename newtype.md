@@ -13,7 +13,9 @@ point, topoint = newtype 'point'
 When you create a new type you get two things:
 
 * **library** -- a library where you store methods and properties relating to your type
+ * _instances inherit the library, allowing functions to be used as method calls_
 * **coercer** -- creates new objects and/or coerces existing objects to your type
+ * _you can also store static methods and properties on the coercer if desired_
 
 ```lua
 print( point ) -- 'point library'
