@@ -7,14 +7,14 @@ _Installation instructions are at the bottom of this page. This library was insp
 ```lua
 newtype = require 'blua.newtype'
 
-point, topoint = newtype 'point'
+point, topoint = newtype 'point' -- create a new `point` type
 ```
 
 When you create a new type you get two things:
 
 * **library** -- a library where you store methods and properties relating to your type
  * _Instances inherit the library, allowing functions to be used as method calls_
-* **coercer** -- creates new objects and/or coerces existing objects to your type
+* **coercer** -- creates new instances and/or coerces existing objects to your type
  * _You can also store static methods and properties on the coercer if desired_
 
 ```lua
@@ -22,22 +22,22 @@ print( point ) -- 'point library'
 print( topoint ) -- 'point coercer'
 ```
 
-### Creating an object
+### Creating an instance
 
 ```lua
-p = topoint() -- returns a new empty point object
+p = topoint() -- returns a new empty point instance
 
 print( p:is'point' ) -- true
 print( p ) -- 'point 0x1db67a'
 
-print( type(p) ) -- 'table 0x1db67a' (we'll fix this shortly...)
+print( type(p) ) -- 'table 0x1db67a' (we'll fix this in a moment...)
 ```
 
-The number `0x1db67a0` will be unique for each object (it's actually the hash of the object, similar to what you'd get from dong `print( {} )`).
+The number `0x1db67a0` will be unique for each object (it's actually the hash of the instance, similar to what you'd get from dong `print( {} )`).
 
 ### Object setup
 
-If there's a `setup()` method on the coercer, that will be used to create the new object...
+If there's a `setup()` method on the coercer, that will be used to create the new instance...
 
 ```lua
 function topoint:setup( x, y )
@@ -60,7 +60,7 @@ print( p.x, p.y ) -- 3  5
 print( q.x, q.y ) -- 10  20
 ```
 
-For a more extensive example see [coercion example](Example – Enhanced-type-coercion).
+For a more advanced example see [coercion example](Example – Enhanced-type-coercion).
 
 ### Extending the library
 
@@ -105,7 +105,7 @@ If you want to add an `__index()` metamethod, theres some [extra stuff]() you ne
 Remember this?
 
 ```lua
-print( type(p) ) -- 'table 0x1db67a' (we'll fix this shortly...)
+print( type(p) ) -- 'table 0x1db67a' (we'll fix this in a moment...)
 ```
 
 Let's fix that...
@@ -131,6 +131,11 @@ r = torect()
 print( type(r, true) ) -- 'rect'
 ```
 
+> You can add hyphens after the arrow if desired (purely aesthetic), for example:
+> ```lua
+rect, torect = newtype 'rect <-- point'
+```
+
 Our `rect` inherits the features of `point` (and `torect` inherits features of `topoint`)...
 
 ```lua
@@ -144,7 +149,6 @@ Let's start with the coercer's `setup()` method:
 
 ```lua
 function torect:setup(x, y, w, h)
-  -- self == torect
   local obj = topoint:setup( x, y ) -- setup `point` properties
   obj.w, obj.h = w or 0, h or 0 -- add the `rect` properties
   return obj
@@ -155,7 +159,7 @@ print( r ) -- '(0, 0)'
 print( r.w, r.h ) -- 0  0
 ```
 
-When a method is overridden, it prevents the supertype method of the same name being called, hence adding `topoint:setup( x, y )` to `rect:setup()`.
+When a method is overridden, it prevents the supertype method of the same name being called, so we added it back by calling `topoint:setup( x, y )` within `rect:setup()`.
 
 Now let's update the `display()` method:
 
@@ -191,6 +195,14 @@ if something.is then -- `something` almost certainly a `newtype`
 
 -- 100% certain...
 if something.is and something.is.newtype then -- definitely a `newtype`
+```
+
+You can also `tostring()` it, like this:
+
+```lua
+mypoint = topoint()
+
+print( tostring( mypoint.is ) ) -- 'point'
 ```
 
 When calling it as a method there are three different syntaxes, the first of which simply returns the `newtype` of the object...
