@@ -2,7 +2,7 @@
 
 ### Ponder it...
 
-We'll extend on the `point` type we were using on the main [newtype](newtype) tutorial.
+We'll enhance the [`point` type](newtype#creating-a-type) we were using on the main [`newtype`](newtype) tutorial.
 
 What sort of things would represent coercible point values?
 
@@ -72,7 +72,7 @@ print( topoint( 'fish' ) ) -- nil
 
 ### But, wait...
 
-Didn't we also create a [`rect` subclass](newtype#subtypes-and-inheritance) in the main tutorial?
+Didn't we also create a [`rect` subtype](newtype#subtypes-and-inheritance) in the main tutorial?
 
 Let's do some testing...
 
@@ -81,7 +81,7 @@ r = torect( 1, 2, 3, 4 )
 print( r ) -- '(1, 2)[3 x 4]'
 
 p = topoint( r )
-print( p ) -- '(1, 2)'
+print( p ) -- '(1, 2)' :)
 ```
 
 The `topoint:setup()` saw that `r` is a `table` and that it had `x` and `y` properties so it was able to coerce it to a `point`.
@@ -103,3 +103,56 @@ function torect:setup(x, y, w, h)
   return obj
 end
 ```
+
+Ok, so what happens if we want to define `x` and `y` using a table?
+
+```lua
+r = torect( {1, 2}, 3, 4 )
+
+print( r ) -- '(1, 2)[4 x 0]'
+-- should be: '(1, 2)[3 x 4]'
+```
+
+Hmmm. How do we handle that? There are numerous options...
+
+* Make `rect:setup()` more flexible? -- will make any `rect`-subtype `setup()` even more complex
+* Use tables rather than expression list?
+ * { 1, 2, 3, 4 } ? -- same issue remains
+ * { 1, 2 }, { 3, 4 } -- better, but a bit cumbersome
+ * { x = 1, y = 2, w = 3, h = 4 } -- removes ambiguity, might be a winner?
+* Deal with setting `x` and `y` directly within `rect:setup()`? -- changes to `point:setup()` won't be reflected (maybe a good thing?)
+
+This is one of the downsides to having flexible coercers; the more parameter combinations and subtypes you create, the more complex the coercion becomes.
+
+Here's what I'd go with:
+
+```lua
+function torect:setup(x, y, w, h)
+  local tx, th = type(x), type(h)
+
+  if tx == 'table' then
+    if #x == 4 then
+      x, y = tonumber(x[1]), tonumber(x[2])
+      w, h = tonumber(x[3]), tonumber(x[4])
+    else
+      x, y = tonumber(x.x), tonumber(x.y)
+      w, h = tonumber(x.w), tonumber(x.h)
+    end
+    if not x and y and w and h then return nil end
+    return { x = x, y = y, w = w, h = h }
+  elseif th == 'number' then
+    x, y = tonumber(x), tonumber(y)
+    w, h = tonumber(w), tonumber(h)
+    if not x and y and w and h then return nil end
+    return { x = x, y = y, w = w, h = h }
+  end
+end
+```
+
+Three combinations are accepted for coercion, and in each case all four values must be specified:
+
+* `torect{ 1, 2, 3, 4 }`
+* `torect{ x = 1, y = 2, w = 3, h = 4 }`
+* `torect(1, 2, 3, 4)`
+
+Anything else will be rejected. If things got much more complex, we'd end up only allowing a table of named references.
