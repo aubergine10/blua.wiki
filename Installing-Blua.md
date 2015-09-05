@@ -45,3 +45,17 @@ blua( coercers, 'toobject', 'totable', 'toarray', 'toset' )
 
 local myarray = coercers.toarray()
 ```
+
+When adding specific features you can also choose different names for them...
+
+```
+local new = {}
+
+local blua = require 'blua'
+
+blua( new, 'totable > table', 'toarray > array' )
+
+local myarray = new.array()
+```
+
+_Note that in the case of object types this can cause problems if you later want to create a subtype with `newclass`._
