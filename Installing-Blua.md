@@ -26,7 +26,7 @@ All _relevant_ Blua exports will now be living comfortably in `_ENV`. Some modul
 Importing a specific module is just as simple:
 
 ```lua
-_ENV = _ENV + require 'blua.array' -- adds array and toarray to local environment
+_ENV = _ENV + require 'blua.array' -- add array & toarray to _ENV
 
 array = array + require 'blua.mixin_js' -- applies JS mixin to array type
 ```
