@@ -48,7 +48,7 @@ local myarray = coercers.toarray()
 
 When adding specific features you can also choose different names for them...
 
-```
+```lua
 local new = {}
 
 local blua = require 'blua'
