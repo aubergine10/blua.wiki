@@ -1,6 +1,6 @@
 > Quickly create new table types with their own library, methods, properties, multi-level type inheritance and more...
 
-_Installation instructions are at the bottom of this page. This library was inspired by [classic](https://github.com/rxi/classic), [lupy](https://github.com/uleelx/lupy), [30log](https://github.com/Yonaba/30log), [middleclass](https://github.com/kikito/middleclass) and [many others](http://lua-users.org/wiki/ObjectOrientedProgramming)._
+_Installation instructions are at the bottom of this page. This library was inspired by [classic](https://github.com/rxi/classic), [lupy](https://github.com/uleelx/lupy), [loonar](https://github.com/speedmax/loonar), [30log](https://github.com/Yonaba/30log), [middleclass](https://github.com/kikito/middleclass) and [many others](http://lua-users.org/wiki/ObjectOrientedProgramming)._
 
 ### Creating a type
 
